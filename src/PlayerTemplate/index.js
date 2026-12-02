@@ -345,7 +345,7 @@ const PlayerCard = () => {
 
 	const actionControlsBlock = (
 		<>
-			<div className="add-on-btns-row">
+			<div className="add-on-btns-row" style={{ display: 'none' }}>
 				<Button
 					size="sm"
 					className="bg-color-secn-btn"
@@ -612,9 +612,9 @@ const PlayerCard = () => {
 								Round {roundNumber} &bull;{' '}
 								{playerIndexFromJson >= 0
 									? `${Math.min(
-											playerIndexFromJson + 1,
-											initialPlayerList.length
-									  )}/${initialPlayerList.length}`
+										playerIndexFromJson + 1,
+										initialPlayerList.length
+									)}/${initialPlayerList.length}`
 									: `Unsold: ${unsoldCount}`}{' '}
 								&bull; Pending: {pendingPlayers.length}
 							</span>

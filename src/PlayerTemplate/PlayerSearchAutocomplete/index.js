@@ -105,10 +105,16 @@ const PlayerSearchAutocomplete = () => {
                 ? allPlayers
                 : initialPlayerList;
 
-        return source.map((player) => ({
+        const mapped = source.map((player) => ({
             player,
             isSold: isPlayerSold(player, soldPlayers, initialTeamList),
         }));
+
+        // Keep unsold players at the top and sold players below them
+        return [
+            ...mapped.filter((item) => !item.isSold),
+            ...mapped.filter((item) => item.isSold),
+        ];
     }, [allPlayers, initialPlayerList, soldPlayers, initialTeamList]);
 
     const unsoldCount = useMemo(

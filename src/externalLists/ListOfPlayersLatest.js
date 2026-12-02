@@ -68,6 +68,7 @@ const players2 = [
         "Timestamp": "2024/01/21 8:05:55 pm GMT+5:30",
         "Name": "Aniket Bagkar",
         "Age": 30,
+        "GameChanger": true,
         "Photo": "./Photo/Aniket.jpg",
         "Video": "./Cards/Aniket Bagkar.mp4"
     },
@@ -76,6 +77,7 @@ const players2 = [
         "Timestamp": "2024/01/21 8:10:02 pm GMT+5:30",
         "Name": "Raj Sutar",
         "Age": 29,
+        "GameChanger": true,
         "Photo": "./Photo/Siddhesh.jpg",
         "Video": "./Cards/Raj Sutar.mp4"
     },
@@ -84,6 +86,7 @@ const players2 = [
         "Timestamp": "2024/01/21 9:04:45 pm GMT+5:30",
         "Name": "Amit Mestry",
         "Age": 25,
+        "GameChanger": true,
         "Photo": "./Photo/Amit.jpg",
         "Video": "./Cards/Amit Mestry.mp4"
     },
@@ -92,6 +95,7 @@ const players2 = [
         "Timestamp": "2024/01/21 8:45:14 pm GMT+5:30",
         "Name": "Sanket Nandgaonkar",
         "Age": 27,
+        "GameChanger": true,
         "Photo": "./Photo/Sanket.jpg",
         "Video": "./Cards/Sanket Nandgaonkar.mp4"
     },
@@ -100,6 +104,7 @@ const players2 = [
         "Timestamp": "2024/01/21 8:25:22 pm GMT+5:30",
         "Name": "Nikhil Tandel",
         "Age": 27,
+        "GameChanger": true,
         "Photo": "./Photo/Nikhil.jpg",
         "Video": "./Cards/Nikhil Tandel.mp4"
     },
@@ -108,6 +113,7 @@ const players2 = [
         "Timestamp": "2024/01/20 9:31:28 pm GMT+5:30",
         "Name": "Omkar Gujrathi",
         "Age": 43,
+        "GameChanger": true,
         "Photo": "./Photo/OmkarG.jpg",
         "Video": "./Cards/Omkar Gujrathi.mp4"
     },
@@ -116,6 +122,7 @@ const players2 = [
         "Timestamp": "2024/01/21 9:24:58 pm GMT+5:30",
         "Name": "Mahesh Rahate",
         "Age": "",
+        "GameChanger": true,
         "Photo": "./Photo/MaheshR.jpg",
         "Video": "./Cards/Mahesh Rahate.mp4"
     },
@@ -223,7 +230,7 @@ const players2 = [
         "Timestamp": "2024/01/21 9:10:55 pm GMT+5:30",
         "Name": "Raj Gupta",
         "Age": 28,
-        "Photo": "./Photo/Raj.jpg",
+        "Photo": "./Photo/RajG.jpg",
         "Video": "./Cards/Raj Gupta.mp4"
     },
     {
@@ -299,7 +306,7 @@ const players2 = [
         "Name": "Apurva Sawant",
         "Gender": "F",
         "Age": "",
-        "Photo": "./Photo/Shital.jpg",
+        "Photo": "./Photo/Apurva.jpg",
         "Video": "./Cards/Apurva Sawant.mp4"
     },
     {
