@@ -1,0 +1,240 @@
+.searchWrapper {
+    position: relative;
+    margin-top: 10px;
+    width: 100%;
+    text-align: left;
+}
+
+.filterBar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.filterChip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    background-color: rgba(14, 0, 69, 0.8);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.filterChip:hover:not(:disabled) {
+    border-color: #f1a00c;
+    background-color: rgba(22, 1, 106, 0.95);
+}
+
+.filterChip:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.filterChipActive {
+    border-color: #f1a00c;
+    background-color: #f1a00c;
+    color: #0e0045;
+    box-shadow: 0 0 8px rgba(241, 160, 12, 0.55);
+}
+
+.chip_f.filterChipActive {
+    background-color: #fcc9f6;
+    border-color: #e06ad1;
+    color: #5c004a;
+}
+
+.chip_s.filterChipActive {
+    background-color: #83f771;
+    border-color: #2ea61f;
+    color: #0b4a00;
+}
+
+.chip_c.filterChipActive {
+    background-color: #ffd54f;
+    border-color: #ffab00;
+    color: #0e0045;
+}
+
+.chipCount {
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 0 5px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+}
+
+.shortcutKbd {
+    background-color: rgba(255, 255, 255, 0.18);
+    color: inherit;
+    padding: 0 4px;
+    border-radius: 3px;
+    font-size: 0.68rem;
+    font-family: monospace;
+    border: 1px solid currentColor;
+    opacity: 0.85;
+}
+
+.inputRow {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.searchInput {
+    width: 100%;
+    padding: 8px 32px 8px 12px;
+    font-size: 0.95rem;
+    border-radius: 6px;
+    border: 2px solid #0095da;
+    background-color: #ffffff;
+    color: #0e0045;
+    font-weight: 500;
+    outline: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.searchInput:focus {
+    border-color: #f1a00c;
+    box-shadow: 0 0 0 3px rgba(241, 160, 12, 0.35);
+}
+
+.searchInput:disabled {
+    background-color: #e9ecef;
+    color: #6c757d;
+    border-color: #adb5bd;
+    cursor: not-allowed;
+}
+
+.clearBtn {
+    position: absolute;
+    right: 8px;
+    background: transparent;
+    border: none;
+    font-size: 1.3rem;
+    line-height: 1;
+    color: #555;
+    cursor: pointer;
+    padding: 0 4px;
+}
+
+.clearBtn:hover {
+    color: #000;
+}
+
+.dropdownList {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    max-height: 240px;
+    overflow-y: auto;
+    margin: 0;
+    padding: 4px 0;
+    list-style: none;
+    background-color: #ffffff;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    z-index: 1050;
+}
+
+.dropdownItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    cursor: pointer;
+    color: #1a1a1a;
+    font-size: 0.95rem;
+    transition: background-color 0.1s ease;
+}
+
+.highlighted {
+    background-color: #e7f3ff;
+}
+
+.activePlayer {
+    font-weight: 700;
+    background-color: #fff6db;
+}
+
+.soldItem {
+    opacity: 0.48;
+    cursor: not-allowed;
+    background-color: #f4f4f6;
+    color: #555555;
+    user-select: none;
+}
+
+.soldItem .playerName {
+    text-decoration: line-through;
+}
+
+.playerName {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.badgeGroup {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+    margin-left: 8px;
+}
+
+.badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 999px;
+    text-transform: uppercase;
+}
+
+.badge_captain {
+    background-color: #0e0045;
+    color: #ffffff;
+}
+
+.badge_gc {
+    background-color: #f1a00c;
+    color: #0e0045;
+}
+
+.badge_owner {
+    background-color: #6c00b8;
+    color: #ffffff;
+}
+
+.badge_female {
+    background-color: #fcc9f6;
+    color: #5c004a;
+}
+
+.badge_senior {
+    background-color: #83f771;
+    color: #0b4a00;
+}
+
+.badge_pending {
+    background-color: #dc3545;
+    color: #ffffff;
+}
+
+.badge_sold {
+    background-color: #198754;
+    color: #ffffff;
+}
+
+.emptyItem {
+    padding: 10px 12px;
+    color: #6c757d;
+    font-style: italic;
+    font-size: 0.9rem;
+}

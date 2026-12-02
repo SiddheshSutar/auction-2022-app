@@ -3,27 +3,59 @@ import React from "react";
 class ErrorBoundary extends React.Component {
     constructor(props) {
         super(props);
-        this.state = { hasError: false };
+        this.state = { hasError: false, errorMessage: "" };
     }
 
     static getDerivedStateFromError(error) {
-        // Update state so the next render will show the fallback UI.
-        return { hasError: true };
+        return {
+            hasError: true,
+            errorMessage: error?.message || "An unexpected error occurred.",
+        };
     }
 
     componentDidCatch(error, errorInfo) {
-        // You can also log the error to an error reporting service
-        // logErrorToMyService(error, errorInfo);
+        console.error("Auction app error caught by ErrorBoundary:", error, errorInfo);
     }
+
+    handleRecover = () => {
+        this.setState({ hasError: false, errorMessage: "" });
+    };
+
+    handleReload = () => {
+        window.location.reload();
+    };
 
     render() {
         if (this.state.hasError) {
-            // You can render any custom fallback UI
-            return <h1>Something went wrong.</h1>;
+            return (
+                <div
+                    className="d-flex flex-column justify-content-center align-items-center text-center p-5"
+                    style={{ minHeight: "100vh", background: "#0e0045", color: "#fff" }}
+                >
+                    <h1 className="mb-3">Something went wrong</h1>
+                    <p className="mb-4 opacity-75">{this.state.errorMessage}</p>
+                    <div className="d-flex gap-3">
+                        <button
+                            type="button"
+                            className="btn btn-primary btn-lg"
+                            onClick={this.handleRecover}
+                        >
+                            Try Recovering
+                        </button>
+                        <button
+                            type="button"
+                            className="btn btn-outline-light btn-lg"
+                            onClick={this.handleReload}
+                        >
+                            Reload App
+                        </button>
+                    </div>
+                </div>
+            );
         }
 
         return this.props.children;
     }
 }
 
-export default ErrorBoundary
+export default ErrorBoundary;

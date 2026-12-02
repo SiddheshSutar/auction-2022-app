@@ -1,34 +1,55 @@
 import axios from "axios";
 import { BASE_URL } from "./helpers";
 
-export const setPlayer = (payload) => axios.post(
-    `${BASE_URL}add-player`,
-    payload
-).then(response => response).catch(e => {})
+const apiClient = axios.create({
+    baseURL: BASE_URL,
+    timeout: 15000,
+});
 
-export const setTeam = (payload) => axios.post(
-    `${BASE_URL}add-team`,
-    payload
-).then(response => response).catch(e => {})
+const safeGet = async (url, config = {}) => {
+    try {
+        const response = await apiClient.get(url, config);
+        const body = response?.data;
+        if (body && typeof body === 'object' && 'success' in body) {
+            return body;
+        }
+        return { success: true, data: body };
+    } catch (error) {
+        return {
+            success: false,
+            data: null,
+            error: error?.message || 'Network request failed',
+        };
+    }
+};
 
-export const getPlayers = () => axios.get(
-    `${BASE_URL}get-player-list`
-).then(response => response.data)
+const safePost = async (url, payload, config = {}) => {
+    try {
+        const response = await apiClient.post(url, payload, config);
+        return {
+            success: true,
+            data: response?.data,
+        };
+    } catch (error) {
+        return {
+            success: false,
+            data: null,
+            error: error?.message || 'Network request failed',
+        };
+    }
+};
 
-export const getPendingPlayers = () => axios.get(
-    `${BASE_URL}get-player-list?pending=true`
-).then(response => response.data)
+// Bulk seeding endpoints may insert 50+ documents into MongoDB, so allow a longer timeout
+export const setPlayer = (payload) => safePost('add-player', payload, { timeout: 60000 });
 
-export const getTeams = () => axios.get(
-    `${BASE_URL}get-team-list`
-).then(response => response.data)
+export const setTeam = (payload) => safePost('add-team', payload, { timeout: 60000 });
 
-export const updatePlayerList = (payload) => axios.post(
-    `${BASE_URL}update-player-list`,
-    payload
-).then(response => response)
+export const getPlayers = () => safeGet('get-player-list');
 
-export const updateTeamList = (payload) => axios.post(
-    `${BASE_URL}update-team-list`,
-    payload
-).then(response => response)
+export const getPendingPlayers = () => safeGet('get-player-list?pending=true');
+
+export const getTeams = () => safeGet('get-team-list');
+
+export const updatePlayerList = (payload) => safePost('update-player-list', payload);
+
+export const updateTeamList = (payload) => safePost('update-team-list', payload);

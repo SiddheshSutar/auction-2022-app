@@ -1,4 +1,4 @@
-import { MAX_AMOUNT } from "../helpers"
+import { MAX_AMOUNT } from "../constants"
 
 const teams = [
     {

@@ -1,0 +1,380 @@
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { getEntityId, isPlayerSold } from "../../helpers";
+import { selectPlayerForAuction, setLocalStorage } from "../../redux/storeSlice";
+import styles from "./index.module.css";
+
+const FILTER_OPTIONS = [
+    {
+        key: "ALL",
+        label: "All",
+        shortcutKey: "a",
+        shortcutHint: "Alt+A",
+        matches: () => true,
+    },
+    {
+        key: "C",
+        label: "Captain",
+        shortcutKey: "c",
+        shortcutHint: "Alt+C / c:",
+        matches: (player) => Boolean(player?.Captain),
+    },
+    {
+        key: "F",
+        label: "Female",
+        shortcutKey: "f",
+        shortcutHint: "Alt+F / f:",
+        matches: (player) => player?.Gender === "F",
+    },
+    {
+        key: "S",
+        label: "Senior",
+        shortcutKey: "s",
+        shortcutHint: "Alt+S / s:",
+        matches: (player) => player?.Gender === "S",
+    },
+];
+
+const parseQueryShortcut = (rawQuery) => {
+    const trimmedStart = rawQuery.trimStart();
+    const match = trimmedStart.match(/^\/?([cfs]):\s*(.*)$/i);
+    if (match) {
+        return {
+            prefixFilter: match[1].toUpperCase(),
+            nameQuery: match[2].trim().toLowerCase(),
+        };
+    }
+    return {
+        prefixFilter: null,
+        nameQuery: rawQuery.trim().toLowerCase(),
+    };
+};
+
+const getBadges = (player, pendingIds, sold) => {
+    const badges = [];
+    if (sold) {
+        badges.push({ label: "Sold", variant: "sold" });
+    }
+    if (player.Captain) badges.push({ label: "Captain", variant: "captain" });
+    if (player.GameChanger) badges.push({ label: "GC", variant: "gc" });
+    if (player.Owner) badges.push({ label: "Owner", variant: "owner" });
+    if (player.Gender === "F") badges.push({ label: "F", variant: "female" });
+    if (player.Gender === "S") badges.push({ label: "S", variant: "senior" });
+    if (!sold && pendingIds.has(getEntityId(player))) {
+        badges.push({ label: "Pending", variant: "pending" });
+    }
+    return badges;
+};
+
+const findNextSelectableIndex = (items, startIndex, direction) => {
+    if (!items.length) return -1;
+    const len = items.length;
+    for (let step = 0; step < len; step++) {
+        const idx = (startIndex + direction * step + len * len) % len;
+        if (!items[idx].isSold) return idx;
+    }
+    return -1;
+};
+
+const PlayerSearchAutocomplete = () => {
+    const dispatch = useDispatch();
+    const {
+        allPlayers,
+        initialPlayerList,
+        initialTeamList,
+        soldPlayers,
+        pendingPlayers,
+        currentPlayer,
+    } = useSelector((state) => state.store);
+
+    const [query, setQuery] = useState("");
+    const [activeFilter, setActiveFilter] = useState("ALL");
+    const [isOpen, setIsOpen] = useState(false);
+    const [highlightedIndex, setHighlightedIndex] = useState(-1);
+    const wrapperRef = useRef(null);
+    const inputRef = useRef(null);
+
+    const pendingIds = useMemo(
+        () => new Set((pendingPlayers || []).map((p) => getEntityId(p))),
+        [pendingPlayers]
+    );
+
+    const playersWithStatus = useMemo(() => {
+        const source =
+            Array.isArray(allPlayers) && allPlayers.length > 0
+                ? allPlayers
+                : initialPlayerList;
+
+        return source.map((player) => ({
+            player,
+            isSold: isPlayerSold(player, soldPlayers, initialTeamList),
+        }));
+    }, [allPlayers, initialPlayerList, soldPlayers, initialTeamList]);
+
+    const unsoldCount = useMemo(
+        () => playersWithStatus.filter((item) => !item.isSold).length,
+        [playersWithStatus]
+    );
+
+    const categoryCounts = useMemo(() => {
+        const counts = { ALL: 0, C: 0, F: 0, S: 0 };
+        for (const { player, isSold } of playersWithStatus) {
+            if (isSold) continue;
+            counts.ALL++;
+            if (player.Captain) counts.C++;
+            if (player.Gender === "F") counts.F++;
+            if (player.Gender === "S") counts.S++;
+        }
+        return counts;
+    }, [playersWithStatus]);
+
+    const { prefixFilter, nameQuery } = useMemo(
+        () => parseQueryShortcut(query),
+        [query]
+    );
+
+    const effectiveFilterKey = prefixFilter || activeFilter;
+
+    const categoryFilteredItems = useMemo(() => {
+        const filterObj =
+            FILTER_OPTIONS.find((opt) => opt.key === effectiveFilterKey) ||
+            FILTER_OPTIONS[0];
+        return playersWithStatus.filter(({ player }) => filterObj.matches(player));
+    }, [playersWithStatus, effectiveFilterKey]);
+
+    const filteredItems = useMemo(() => {
+        if (!nameQuery) return categoryFilteredItems;
+        return categoryFilteredItems.filter(({ player }) =>
+            String(player.Name || "")
+                .toLowerCase()
+                .includes(nameQuery)
+        );
+    }, [categoryFilteredItems, nameQuery]);
+
+    const applyFilterShortcut = useCallback((filterKey, toggle = true) => {
+        setActiveFilter((prev) =>
+            toggle && prev === filterKey && filterKey !== "ALL" ? "ALL" : filterKey
+        );
+        setIsOpen(true);
+        if (inputRef.current) {
+            inputRef.current.focus();
+        }
+    }, []);
+
+    // Global keyboard shortcuts: Alt+C (Captain), Alt+F (Female), Alt+S (Senior), Alt+A (All)
+    useEffect(() => {
+        const handleGlobalKeyDown = (event) => {
+            if (!event.altKey || event.ctrlKey || event.metaKey) return;
+            const key = String(event.key || "").toLowerCase();
+            const matched = FILTER_OPTIONS.find((opt) => opt.shortcutKey === key);
+            if (!matched) return;
+
+            event.preventDefault();
+            applyFilterShortcut(matched.key, true);
+        };
+
+        window.addEventListener("keydown", handleGlobalKeyDown);
+        return () => window.removeEventListener("keydown", handleGlobalKeyDown);
+    }, [applyFilterShortcut]);
+
+    // Close dropdown when clicking outside
+    useEffect(() => {
+        const handleClickOutside = (event) => {
+            if (wrapperRef.current && !wrapperRef.current.contains(event.target)) {
+                setIsOpen(false);
+            }
+        };
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => document.removeEventListener("mousedown", handleClickOutside);
+    }, []);
+
+    // Highlight first selectable (unsold) player whenever list changes
+    useEffect(() => {
+        const firstUnsoldIdx = filteredItems.findIndex((item) => !item.isSold);
+        setHighlightedIndex(firstUnsoldIdx);
+    }, [query, effectiveFilterKey, filteredItems]);
+
+    const handleSelectPlayer = (item) => {
+        if (!item || item.isSold) return;
+        const playerId = getEntityId(item.player);
+        if (!playerId) return;
+        dispatch(selectPlayerForAuction(playerId));
+        dispatch(setLocalStorage());
+        setQuery("");
+        setIsOpen(false);
+    };
+
+    const handleKeyDown = (e) => {
+        if (!isOpen && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+            setIsOpen(true);
+            return;
+        }
+
+        if (e.key === "ArrowDown") {
+            e.preventDefault();
+            const start = highlightedIndex >= 0 ? highlightedIndex + 1 : 0;
+            setHighlightedIndex(findNextSelectableIndex(filteredItems, start, 1));
+        } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            const start =
+                highlightedIndex >= 0 ? highlightedIndex - 1 : filteredItems.length - 1;
+            setHighlightedIndex(findNextSelectableIndex(filteredItems, start, -1));
+        } else if (e.key === "Enter") {
+            e.preventDefault();
+            const candidate = filteredItems[highlightedIndex];
+            if (isOpen && candidate && !candidate.isSold) {
+                handleSelectPlayer(candidate);
+            }
+        } else if (e.key === "Escape") {
+            setIsOpen(false);
+        }
+    };
+
+    const currentPlayerId = getEntityId(currentPlayer);
+    const activeFilterMeta =
+        FILTER_OPTIONS.find((opt) => opt.key === effectiveFilterKey) ||
+        FILTER_OPTIONS[0];
+    const categoryUnsoldCount = categoryCounts[effectiveFilterKey] ?? 0;
+
+    return (
+        <div className={styles.searchWrapper} ref={wrapperRef}>
+            <div className={styles.filterBar} role="group" aria-label="Player category filters">
+                {FILTER_OPTIONS.map((option) => {
+                    const isActive = effectiveFilterKey === option.key;
+                    const count = categoryCounts[option.key] ?? 0;
+
+                    return (
+                        <button
+                            key={option.key}
+                            type="button"
+                            className={`${styles.filterChip} ${
+                                styles[`chip_${option.key.toLowerCase()}`] || ""
+                            } ${isActive ? styles.filterChipActive : ""}`}
+                            aria-pressed={isActive}
+                            title={`Filter ${option.label} players (${option.shortcutHint})`}
+                            onClick={() => applyFilterShortcut(option.key, true)}
+                        >
+                            <span>{option.label}</span>
+                            <span className={styles.chipCount}>{count}</span>
+                            {option.key !== "ALL" && (
+                                <kbd className={styles.shortcutKbd}>{option.key}</kbd>
+                            )}
+                        </button>
+                    );
+                })}
+            </div>
+
+            <div className={styles.inputRow}>
+                <input
+                    ref={inputRef}
+                    type="text"
+                    className={styles.searchInput}
+                    aria-label="Search player for auction"
+                    placeholder={
+                        unsoldCount === 0
+                            ? "All players sold (search to view status)..."
+                            : effectiveFilterKey === "ALL"
+                            ? `Search player (${unsoldCount} unsold) or type c: / f: / s:`
+                            : `Search ${activeFilterMeta.label} (${categoryUnsoldCount} unsold)...`
+                    }
+                    value={query}
+                    onFocus={() => setIsOpen(true)}
+                    onClick={() => setIsOpen(true)}
+                    onChange={(e) => {
+                        setQuery(e.target.value);
+                        setIsOpen(true);
+                    }}
+                    onKeyDown={handleKeyDown}
+                />
+                {(query || activeFilter !== "ALL") && (
+                    <button
+                        type="button"
+                        className={styles.clearBtn}
+                        aria-label="Clear search and filter"
+                        title="Clear search & filter"
+                        onClick={() => {
+                            setQuery("");
+                            setActiveFilter("ALL");
+                            setIsOpen(true);
+                            if (inputRef.current) inputRef.current.focus();
+                        }}
+                    >
+                        &times;
+                    </button>
+                )}
+            </div>
+
+            {isOpen && (
+                <ul className={styles.dropdownList} role="listbox">
+                    {filteredItems.length === 0 ? (
+                        <li className={styles.emptyItem}>
+                            {nameQuery
+                                ? `No ${
+                                      effectiveFilterKey === "ALL"
+                                          ? ""
+                                          : `${activeFilterMeta.label} `
+                                  }players match "${nameQuery}"`
+                                : `No ${activeFilterMeta.label} players available`}
+                        </li>
+                    ) : (
+                        filteredItems.map((item, index) => {
+                            const { player, isSold } = item;
+                            const id = getEntityId(player);
+                            const isSelected = !isSold && id === currentPlayerId;
+                            const isHighlighted = !isSold && index === highlightedIndex;
+                            const badges = getBadges(player, pendingIds, isSold);
+
+                            return (
+                                <li
+                                    key={id}
+                                    role="option"
+                                    aria-selected={isSelected}
+                                    aria-disabled={isSold}
+                                    title={
+                                        isSold
+                                            ? `${player.Name} — Sold${
+                                                  Number(player.SoldFor) > 0
+                                                      ? ` for ${player.SoldFor}`
+                                                      : ""
+                                              }`
+                                            : player.Name
+                                    }
+                                    className={`${styles.dropdownItem} ${
+                                        isSold ? styles.soldItem : ""
+                                    } ${isHighlighted ? styles.highlighted : ""} ${
+                                        isSelected ? styles.activePlayer : ""
+                                    }`}
+                                    onMouseEnter={() => {
+                                        if (!isSold) setHighlightedIndex(index);
+                                    }}
+                                    onMouseDown={(e) => {
+                                        e.preventDefault();
+                                        if (!isSold) {
+                                            handleSelectPlayer(item);
+                                        }
+                                    }}
+                                >
+                                    <span className={styles.playerName}>{player.Name}</span>
+                                    <span className={styles.badgeGroup}>
+                                        {badges.map((badge) => (
+                                            <span
+                                                key={badge.label}
+                                                className={`${styles.badge} ${
+                                                    styles[`badge_${badge.variant}`]
+                                                }`}
+                                            >
+                                                {badge.label}
+                                            </span>
+                                        ))}
+                                    </span>
+                                </li>
+                            );
+                        })
+                    )}
+                </ul>
+            )}
+        </div>
+    );
+};
+
+export default PlayerSearchAutocomplete;
