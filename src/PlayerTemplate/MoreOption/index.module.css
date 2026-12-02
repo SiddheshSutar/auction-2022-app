@@ -1,43 +1,59 @@
 .container {
-    
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.more {
-    width: 2rem;
-    height: 2rem;
+.triggerBtn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: rgba(15, 23, 42, 0.88);
+    color: #7dd3fc;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
+    transition: all 0.16s ease;
+    flex-shrink: 0;
 }
 
-.more-dd-btn {
-    font-size: 1.4em;
+.triggerBtn:hover {
+    border-color: #f5b423;
+    background: rgba(245, 180, 35, 0.18);
+    color: #fbbf24;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(245, 180, 35, 0.25);
 }
 
 .fs-2 {
-    font-size: 2em;
+    font-size: 1rem;
+    background-color: rgba(6, 11, 24, 0.85) !important;
+    color: #f8fafc !important;
+    border: 1px solid rgba(148, 163, 184, 0.3) !important;
+    border-radius: 10px !important;
+    padding: 10px 12px !important;
+}
+
+.fs-2:focus {
+    border-color: #f5b423 !important;
+    box-shadow: 0 0 0 3px rgba(245, 180, 35, 0.2) !important;
+}
+
+.fs-2 option {
+    background-color: #0f172a;
+    color: #f8fafc;
 }
 
 .form-wrapper,
 .form-wrapper * {
-    font-size: 1.2em;
-}
-
-.find {
-    width: 3em;
-    height: 3em;
-    cursor: pointer;
-}
-
-.find.has-video {
-    background-color: white;
-    border-radius: 10px;
-    width: 2rem;
-    height: 2rem;
-    padding: 4px;
+    font-size: 1rem;
 }
 
 .red {
-    color: red;
-    font-weight: bold;
+    color: #fb7185;
+    font-weight: 700;
 }
 
 .form-group {
@@ -45,8 +61,10 @@
 }
 
 .form-label {
-    font-size: 1.1em;
-    line-height: 1;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    margin-bottom: 6px;
 }
 
 .sold-for {
@@ -54,8 +72,30 @@
     gap: 10px;
     justify-content: space-between;
     align-items: center;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(6, 11, 24, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    color: #e2e8f0;
 }
 
 .sold-for > * {
     width: fit-content;
+}
+
+.priceInput {
+    width: 9ch;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(245, 180, 35, 0.5);
+    background: rgba(15, 23, 42, 0.95);
+    color: #ffffff;
+    font-weight: 700;
+    text-align: center;
+    outline: none;
+}
+
+.priceInput:focus {
+    border-color: #f5b423;
+    box-shadow: 0 0 0 2px rgba(245, 180, 35, 0.25);
 }

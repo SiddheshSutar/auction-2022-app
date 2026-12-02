@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Modal } from "react-bootstrap";
 import { useDispatch, useSelector } from "react-redux";
 import { getEntityId, isPlayerSold } from "../../helpers";
 import { selectPlayerForAuction, setLocalStorage } from "../../redux/storeSlice";
@@ -91,8 +92,7 @@ const PlayerSearchAutocomplete = () => {
     const [activeFilter, setActiveFilter] = useState("ALL");
     const [isOpen, setIsOpen] = useState(false);
     const [highlightedIndex, setHighlightedIndex] = useState(-1);
-    const wrapperRef = useRef(null);
-    const inputRef = useRef(null);
+    const modalInputRef = useRef(null);
 
     const pendingIds = useMemo(
         () => new Set((pendingPlayers || []).map((p) => getEntityId(p))),
@@ -157,15 +157,22 @@ const PlayerSearchAutocomplete = () => {
         );
     }, [categoryFilteredItems, nameQuery]);
 
-    const applyFilterShortcut = useCallback((filterKey, toggle = true) => {
-        setActiveFilter((prev) =>
-            toggle && prev === filterKey && filterKey !== "ALL" ? "ALL" : filterKey
-        );
-        setIsOpen(true);
-        if (inputRef.current) {
-            inputRef.current.focus();
+    const focusModalInput = useCallback(() => {
+        if (modalInputRef.current) {
+            modalInputRef.current.focus();
         }
     }, []);
+
+    const applyFilterShortcut = useCallback(
+        (filterKey, toggle = true) => {
+            setActiveFilter((prev) =>
+                toggle && prev === filterKey && filterKey !== "ALL" ? "ALL" : filterKey
+            );
+            setIsOpen(true);
+            setTimeout(focusModalInput, 0);
+        },
+        [focusModalInput]
+    );
 
     // Global keyboard shortcuts: Alt+C (Captain), Alt+F (Female), Alt+S (Senior), Alt+A (All)
     useEffect(() => {
@@ -182,17 +189,6 @@ const PlayerSearchAutocomplete = () => {
         window.addEventListener("keydown", handleGlobalKeyDown);
         return () => window.removeEventListener("keydown", handleGlobalKeyDown);
     }, [applyFilterShortcut]);
-
-    // Close dropdown when clicking outside
-    useEffect(() => {
-        const handleClickOutside = (event) => {
-            if (wrapperRef.current && !wrapperRef.current.contains(event.target)) {
-                setIsOpen(false);
-            }
-        };
-        document.addEventListener("mousedown", handleClickOutside);
-        return () => document.removeEventListener("mousedown", handleClickOutside);
-    }, []);
 
     // Highlight first selectable (unsold) player whenever list changes
     useEffect(() => {
@@ -242,143 +238,238 @@ const PlayerSearchAutocomplete = () => {
         FILTER_OPTIONS[0];
     const categoryUnsoldCount = categoryCounts[effectiveFilterKey] ?? 0;
 
-    return (
-        <div className={styles.searchWrapper} ref={wrapperRef}>
-            <div className={styles.filterBar} role="group" aria-label="Player category filters">
-                {FILTER_OPTIONS.map((option) => {
-                    const isActive = effectiveFilterKey === option.key;
-                    const count = categoryCounts[option.key] ?? 0;
+    const placeholderText =
+        unsoldCount === 0
+            ? "All players sold (search to view status)..."
+            : effectiveFilterKey === "ALL"
+                ? `Search player (${unsoldCount} unsold)`
+                : `Search ${activeFilterMeta.label} (${categoryUnsoldCount} unsold)...`;
 
-                    return (
-                        <button
-                            key={option.key}
-                            type="button"
-                            className={`${styles.filterChip} ${
-                                styles[`chip_${option.key.toLowerCase()}`] || ""
-                            } ${isActive ? styles.filterChipActive : ""}`}
-                            aria-pressed={isActive}
-                            title={`Filter ${option.label} players (${option.shortcutHint})`}
-                            onClick={() => applyFilterShortcut(option.key, true)}
-                        >
-                            <span>{option.label}</span>
-                            <span className={styles.chipCount}>{count}</span>
-                            {option.key !== "ALL" && (
-                                <kbd className={styles.shortcutKbd}>{option.key}</kbd>
-                            )}
-                        </button>
-                    );
-                })}
-            </div>
+    const renderFilterBar = () => (
+        <div className={styles.filterBar} role="group" aria-label="Player category filters">
+            {FILTER_OPTIONS.map((option) => {
+                const isActive = effectiveFilterKey === option.key;
+                const count = categoryCounts[option.key] ?? 0;
 
-            <div className={styles.inputRow}>
-                <input
-                    ref={inputRef}
-                    type="text"
-                    className={styles.searchInput}
-                    aria-label="Search player for auction"
-                    placeholder={
-                        unsoldCount === 0
-                            ? "All players sold (search to view status)..."
-                            : effectiveFilterKey === "ALL"
-                            ? `Search player (${unsoldCount} unsold) or type c: / f: / s:`
-                            : `Search ${activeFilterMeta.label} (${categoryUnsoldCount} unsold)...`
-                    }
-                    value={query}
-                    onFocus={() => setIsOpen(true)}
-                    onClick={() => setIsOpen(true)}
-                    onChange={(e) => {
-                        setQuery(e.target.value);
-                        setIsOpen(true);
-                    }}
-                    onKeyDown={handleKeyDown}
-                />
-                {(query || activeFilter !== "ALL") && (
+                return (
                     <button
+                        key={option.key}
                         type="button"
-                        className={styles.clearBtn}
-                        aria-label="Clear search and filter"
-                        title="Clear search & filter"
-                        onClick={() => {
-                            setQuery("");
-                            setActiveFilter("ALL");
-                            setIsOpen(true);
-                            if (inputRef.current) inputRef.current.focus();
-                        }}
+                        className={`${styles.filterChip} ${styles[`chip_${option.key.toLowerCase()}`] || ""
+                            } ${isActive ? styles.filterChipActive : ""}`}
+                        aria-pressed={isActive}
+                        title={`Filter ${option.label} players (${option.shortcutHint})`}
+                        onClick={() => applyFilterShortcut(option.key, true)}
                     >
-                        &times;
+                        <span>{option.label}</span>
+                        <span className={styles.chipCount}>{count}</span>
+                        {option.key !== "ALL" && (
+                            <kbd className={styles.shortcutKbd}>{option.key}</kbd>
+                        )}
                     </button>
-                )}
+                );
+            })}
+        </div>
+    );
+
+    return (
+        <div className={styles.searchWrapper}>
+            {/* Left-panel quick filter chips & trigger bar */}
+            <div aria-hidden={isOpen}>
+                {renderFilterBar()}
+
+                <div className={styles.inputRow}>
+                    <span className={styles.searchIcon} aria-hidden="true">
+                        <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                        >
+                            <circle cx="11" cy="11" r="8" />
+                            <path d="m21 21-4.3-4.3" />
+                        </svg>
+                    </span>
+                    <input
+                        type="text"
+                        className={styles.searchInput}
+                        aria-label="Search player for auction"
+                        placeholder={placeholderText}
+                        value={query}
+                        onClick={() => {
+                            setIsOpen(true);
+                            setTimeout(focusModalInput, 0);
+                        }}
+                        onChange={(e) => {
+                            setQuery(e.target.value);
+                            setIsOpen(true);
+                        }}
+                        onKeyDown={handleKeyDown}
+                    />
+                    {(query || activeFilter !== "ALL") && (
+                        <button
+                            type="button"
+                            className={styles.clearBtn}
+                            aria-label="Clear search and filter"
+                            title="Clear search & filter"
+                            onClick={() => {
+                                setQuery("");
+                                setActiveFilter("ALL");
+                            }}
+                        >
+                            &times;
+                        </button>
+                    )}
+                </div>
             </div>
 
-            {isOpen && (
-                <ul className={styles.dropdownList} role="listbox">
-                    {filteredItems.length === 0 ? (
-                        <li className={styles.emptyItem}>
-                            {nameQuery
-                                ? `No ${
-                                      effectiveFilterKey === "ALL"
-                                          ? ""
-                                          : `${activeFilterMeta.label} `
-                                  }players match "${nameQuery}"`
-                                : `No ${activeFilterMeta.label} players available`}
-                        </li>
-                    ) : (
-                        filteredItems.map((item, index) => {
-                            const { player, isSold } = item;
-                            const id = getEntityId(player);
-                            const isSelected = !isSold && id === currentPlayerId;
-                            const isHighlighted = !isSold && index === highlightedIndex;
-                            const badges = getBadges(player, pendingIds, isSold);
+            {/* Centered Player Search Modal */}
+            <Modal
+                show={isOpen}
+                onHide={() => setIsOpen(false)}
+                onEntered={focusModalInput}
+                restoreFocus={false}
+                centered
+                dialogClassName={styles.searchModalDialog}
+                contentClassName={styles.searchModalContent}
+            >
+                <Modal.Header closeButton closeVariant="white" className={styles.modalHeader}>
+                    <div className={styles.modalTitleRow}>
+                        <Modal.Title className={styles.modalTitle}>
+                            Select Player for Auction
+                        </Modal.Title>
+                        <span className={styles.modalCountBadge}>
+                            {unsoldCount} Unsold
+                        </span>
+                    </div>
+                </Modal.Header>
 
-                            return (
-                                <li
-                                    key={id}
-                                    role="option"
-                                    aria-selected={isSelected}
-                                    aria-disabled={isSold}
-                                    title={
-                                        isSold
-                                            ? `${player.Name} — Sold${
-                                                  Number(player.SoldFor) > 0
-                                                      ? ` for ${player.SoldFor}`
-                                                      : ""
-                                              }`
-                                            : player.Name
-                                    }
-                                    className={`${styles.dropdownItem} ${
-                                        isSold ? styles.soldItem : ""
-                                    } ${isHighlighted ? styles.highlighted : ""} ${
-                                        isSelected ? styles.activePlayer : ""
-                                    }`}
-                                    onMouseEnter={() => {
-                                        if (!isSold) setHighlightedIndex(index);
-                                    }}
-                                    onMouseDown={(e) => {
-                                        e.preventDefault();
-                                        if (!isSold) {
-                                            handleSelectPlayer(item);
+                <Modal.Body className={styles.modalBody}>
+                    {renderFilterBar()}
+
+                    <div className={styles.inputRow}>
+                        <span className={styles.searchIcon} aria-hidden="true">
+                            <svg
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2.2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            >
+                                <circle cx="11" cy="11" r="8" />
+                                <path d="m21 21-4.3-4.3" />
+                            </svg>
+                        </span>
+                        <input
+                            ref={modalInputRef}
+                            type="text"
+                            className={styles.searchInput}
+                            aria-label="Filter players by name"
+                            placeholder={placeholderText}
+                            value={query}
+                            onChange={(e) => setQuery(e.target.value)}
+                            onKeyDown={handleKeyDown}
+                        />
+                        {(query || activeFilter !== "ALL") && (
+                            <button
+                                type="button"
+                                className={styles.clearBtn}
+                                aria-label="Clear modal search and filter"
+                                title="Clear search & filter"
+                                onClick={() => {
+                                    setQuery("");
+                                    setActiveFilter("ALL");
+                                    focusModalInput();
+                                }}
+                            >
+                                &times;
+                            </button>
+                        )}
+                    </div>
+
+                    <ul className={styles.modalList} role="listbox">
+                        {filteredItems.length === 0 ? (
+                            <li className={styles.emptyItem}>
+                                {nameQuery
+                                    ? `No ${effectiveFilterKey === "ALL"
+                                        ? ""
+                                        : `${activeFilterMeta.label} `
+                                    }players match "${nameQuery}"`
+                                    : `No ${activeFilterMeta.label} players available`}
+                            </li>
+                        ) : (
+                            filteredItems.map((item, index) => {
+                                const { player, isSold } = item;
+                                const id = getEntityId(player);
+                                const isSelected = !isSold && id === currentPlayerId;
+                                const isHighlighted = !isSold && index === highlightedIndex;
+                                const badges = getBadges(player, pendingIds, isSold);
+
+                                return (
+                                    <li
+                                        key={id}
+                                        role="option"
+                                        aria-selected={isSelected}
+                                        aria-disabled={isSold}
+                                        title={
+                                            isSold
+                                                ? `${player.Name} — Sold${Number(player.SoldFor) > 0
+                                                    ? ` for ${player.SoldFor}`
+                                                    : ""
+                                                }`
+                                                : player.Name
                                         }
-                                    }}
-                                >
-                                    <span className={styles.playerName}>{player.Name}</span>
-                                    <span className={styles.badgeGroup}>
-                                        {badges.map((badge) => (
-                                            <span
-                                                key={badge.label}
-                                                className={`${styles.badge} ${
-                                                    styles[`badge_${badge.variant}`]
-                                                }`}
-                                            >
-                                                {badge.label}
-                                            </span>
-                                        ))}
-                                    </span>
-                                </li>
-                            );
-                        })
-                    )}
-                </ul>
-            )}
+                                        className={`${styles.dropdownItem} ${isSold ? styles.soldItem : ""
+                                            } ${isHighlighted ? styles.highlighted : ""} ${isSelected ? styles.activePlayer : ""
+                                            }`}
+                                        onMouseEnter={() => {
+                                            if (!isSold) setHighlightedIndex(index);
+                                        }}
+                                        onMouseDown={(e) => {
+                                            e.preventDefault();
+                                            if (!isSold) {
+                                                handleSelectPlayer(item);
+                                            }
+                                        }}
+                                    >
+                                        <span className={styles.playerName}>
+                                            {player.Name}
+                                        </span>
+                                        <span className={styles.badgeGroup}>
+                                            {badges.map((badge) => (
+                                                <span
+                                                    key={badge.label}
+                                                    className={`${styles.badge} ${styles[`badge_${badge.variant}`]
+                                                        }`}
+                                                >
+                                                    {badge.label}
+                                                </span>
+                                            ))}
+                                        </span>
+                                    </li>
+                                );
+                            })
+                        )}
+                    </ul>
+
+                    <div className={styles.modalHintBar}>
+                        <span>&uarr;&darr; Navigate</span>
+                        <span>&bull;</span>
+                        <span>Enter Select</span>
+                        <span>&bull;</span>
+                        <span>Alt+C / F / S Filter</span>
+                        <span>&bull;</span>
+                        <span>Esc Close</span>
+                    </div>
+                </Modal.Body>
+            </Modal>
         </div>
     );
 };

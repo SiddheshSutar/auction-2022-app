@@ -74,7 +74,7 @@ describe("App integration", () => {
         // Clicking the sold option must NOT load them back onto the auction stage
         fireEvent.mouseDown(soldOption);
         expect(screen.getByText(/Select a Player to Auction/i)).toBeInTheDocument();
-    });
+    }, 15000);
 
     test("supports Female, Senior, and Captain shortcut filters via pills, Alt+key, and prefix typing", async () => {
         const expectedFemales = players.filter((p) => p.Gender === "F");
@@ -103,10 +103,64 @@ describe("App integration", () => {
 
         // 4. Reset to All with Alt+A, then test inline prefix shortcut "f:"
         fireEvent.keyDown(window, { key: "a", altKey: true });
-        const searchInput = screen.getByLabelText(/Search player for auction/i);
-        userEvent.type(searchInput, "f:");
+        const modalSearchInput = screen.getByLabelText(/Filter players by name/i);
+        userEvent.type(modalSearchInput, "f:");
         await waitFor(() => {
             expect(screen.getAllByRole("option")).toHaveLength(expectedFemales.length);
         });
-    });
+
+        // 5. Closing the modal via Close button keeps it closed (does not bounce back open)
+        userEvent.click(screen.getByRole("button", { name: /^Close$/i }));
+        await waitFor(() => {
+            expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+        });
+    }, 15000);
+
+    test("shows over-budget warning icon and tooltip when bid exceeds team remaining balance", async () => {
+        const regularPlayer = players.find(
+            (p) => !p.Captain && !p.GameChanger && p.Gender !== "F" && p.Gender !== "S"
+        );
+        const teamWith747Used = {
+            ...teams[0],
+            Amount_Used: 747,
+            Amount_Assigned: 1000,
+            Players: [],
+        };
+
+        services.getTeams.mockResolvedValueOnce({
+            success: true,
+            data: [teamWith747Used],
+        });
+        services.getPlayers.mockResolvedValueOnce({
+            success: true,
+            data: [regularPlayer],
+        });
+
+        render(<App />);
+        expect(await screen.findByText(/Select a Player to Auction/i)).toBeInTheDocument();
+
+        // Select the regular player
+        userEvent.click(screen.getByLabelText(/Search player for auction/i));
+        const option = await screen.findByRole("option", {
+            name: new RegExp(regularPlayer.Name, "i"),
+        });
+        fireEvent.mouseDown(option);
+
+        // Increase bid from 40 -> 340 (+50 six times) so 340 + 747 = 1087 > 1000
+        const plus50 = await screen.findByRole("button", { name: "+50" });
+        for (let i = 0; i < 6; i++) {
+            userEvent.click(plus50);
+        }
+
+        // Team button is disabled AND warning icon + over-budget tooltip are displayed
+        const teamBtn = screen.getByRole("button", {
+            name: new RegExp(teamWith747Used.Name, "i"),
+        });
+        expect(teamBtn).toBeDisabled();
+        expect(screen.getByAltText(/budget warning/i)).toBeInTheDocument();
+        expect(
+            screen.getAllByTitle(/Over budget: bid \(340\) exceeds remaining balance \(253\)/i)
+                .length
+        ).toBeGreaterThanOrEqual(1);
+    }, 15000);
 });

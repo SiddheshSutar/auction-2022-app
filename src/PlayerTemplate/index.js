@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import './index.css';
-import { Alert, Modal, Button, Row, Col } from 'react-bootstrap';
+import { Alert, Modal, Button, Row } from 'react-bootstrap';
 import { useSelector, useDispatch } from 'react-redux';
 import {
 	setCurrentBidPrice,
@@ -20,20 +20,20 @@ import { getPendingPlayers, updatePlayerList } from '../services';
 
 const ConfirmfetchHistoryModal = ({ show, handleYes, handleNo, setShowModal }) => {
 	return (
-		<Modal className="text-center" show={show} onHide={() => setShowModal(false)}>
+		<Modal className="text-center" show={show} onHide={() => setShowModal(false)} centered>
 			<Modal.Header className="justify-content-center">
-				<Modal.Title className="fs-2">Confirm ?</Modal.Title>
+				<Modal.Title className="fs-2">Restore History?</Modal.Title>
 			</Modal.Header>
 
 			<Modal.Body>
-				<p className="fs-2">Are you sure you want to fetch from history?</p>
+				<p className="fs-5 mb-0 text-light">Are you sure you want to fetch from history?</p>
 			</Modal.Body>
 
 			<Modal.Footer className="justify-content-center">
-				<Button className="fs-2" variant="primary" onClick={(e) => handleYes(e)}>
+				<Button variant="primary" onClick={(e) => handleYes(e)}>
 					Yes
 				</Button>
-				<Button className="fs-2" variant="secondary" onClick={handleNo}>
+				<Button variant="secondary" onClick={handleNo}>
 					No
 				</Button>
 			</Modal.Footer>
@@ -49,14 +49,15 @@ const ConfirmFetchNextModal = ({ show, handleYes, handleNo, setShowModal, isProc
 			className="text-center"
 			show={show}
 			onHide={() => !isProcessing && setShowModal(false)}
+			centered
 		>
 			<Modal.Header className="justify-content-center">
-				<Modal.Title className="fs-2">Confirm ?</Modal.Title>
+				<Modal.Title className="fs-2">Skip Player?</Modal.Title>
 			</Modal.Header>
 
 			<Modal.Body>
-				<p className="fs-2">Skip this player?</p>
-				<p className="fs-2 fw-bold">
+				<p className="fs-5 mb-2 text-light">Skip this player?</p>
+				<p className="fs-3 fw-bold mb-0">
 					<span className="clr-primary">
 						{getEntityId(currentPlayer) ? currentPlayer.Name : 'Current Player'}
 					</span>
@@ -65,8 +66,6 @@ const ConfirmFetchNextModal = ({ show, handleYes, handleNo, setShowModal, isProc
 
 			<Modal.Footer className="justify-content-center">
 				<Button
-					size="sm"
-					className="fs-2"
 					variant="primary"
 					disabled={isProcessing}
 					onClick={(e) => handleYes(e)}
@@ -74,8 +73,6 @@ const ConfirmFetchNextModal = ({ show, handleYes, handleNo, setShowModal, isProc
 					{isProcessing ? 'Skipping...' : 'Yes'}
 				</Button>
 				<Button
-					size="sm"
-					className="fs-2"
 					variant="secondary"
 					disabled={isProcessing}
 					onClick={handleNo}
@@ -90,12 +87,19 @@ const ConfirmFetchNextModal = ({ show, handleYes, handleNo, setShowModal, isProc
 const getPlayerRoleBadges = (player) => {
 	if (!player) return [];
 	const badges = [];
-	if (player.Captain) badges.push('Captain');
-	if (player.GameChanger) badges.push('Game Changer');
-	if (player.Owner) badges.push('Owner');
-	if (player.Gender === 'F') badges.push('Female');
-	if (player.Gender === 'S') badges.push('Senior');
+	if (player.Captain) badges.push({ label: 'Captain', cls: 'role-pill-captain' });
+	if (player.GameChanger) badges.push({ label: 'Game Changer', cls: 'role-pill-gc' });
+	if (player.Owner) badges.push({ label: 'Owner', cls: 'role-pill-owner' });
+	if (player.Gender === 'F') badges.push({ label: 'Female', cls: 'role-pill-female' });
+	if (player.Gender === 'S') badges.push({ label: 'Senior', cls: 'role-pill-senior' });
 	return badges;
+};
+
+const getInitials = (name) => {
+	const parts = String(name || 'P').trim().split(/\s+/).filter(Boolean);
+	if (parts.length === 0) return 'P';
+	if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+	return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 };
 
 const PlayerPhotoCard = ({ currentPlayer, currentBidPrice, previousBidPrice }) => {
@@ -108,9 +112,14 @@ const PlayerPhotoCard = ({ currentPlayer, currentBidPrice, previousBidPrice }) =
 	const badges = getPlayerRoleBadges(currentPlayer);
 
 	return (
-		<div>
+		<div
+			className={`player-stage-frame ${
+				currentPlayer?.GameChanger ? 'stage-game-changer' : ''
+			}`}
+		>
 			<div className="current-bid-price">
-				<CountUp start={previousBidPrice ?? 0} end={currentBidPrice} duration={1} />
+				<span className="bid-ticker-label">Current Bid</span>
+				<CountUp start={previousBidPrice ?? 0} end={currentBidPrice} duration={0.8} />
 			</div>
 			<div
 				id="player-image-div"
@@ -126,18 +135,15 @@ const PlayerPhotoCard = ({ currentPlayer, currentBidPrice, previousBidPrice }) =
 						onError={() => setImgFailed(true)}
 					/>
 				) : (
-					<div
-						className="d-flex flex-column justify-content-center align-items-center h-100 p-4 text-white"
-						style={{
-							background: 'linear-gradient(135deg, #0e0045 0%, #1c2c84 100%)',
-							borderRadius: '10px',
-						}}
-					>
-						<h2 className="fw-bold mb-2" style={{ fontSize: '2.5rem' }}>
+					<div className="player-fallback-card">
+						<div className="player-fallback-initials">
+							{getInitials(currentPlayer?.Name)}
+						</div>
+						<h2 className="fw-bold mb-1" style={{ fontSize: '2rem' }}>
 							{currentPlayer?.Name || 'Player'}
 						</h2>
 						{currentPlayer?.Age && (
-							<div style={{ fontSize: '1.3rem', opacity: 0.9 }}>
+							<div style={{ fontSize: '1rem', color: '#94a3b8' }}>
 								Age: {currentPlayer.Age}
 							</div>
 						)}
@@ -145,11 +151,11 @@ const PlayerPhotoCard = ({ currentPlayer, currentBidPrice, previousBidPrice }) =
 							<div className="mt-3 d-flex gap-2 flex-wrap justify-content-center">
 								{badges.map((badge) => (
 									<span
-										key={badge}
-										className="badge bg-warning text-dark"
-										style={{ fontSize: '1rem' }}
+										key={badge.label}
+										className={`role-pill ${badge.cls}`}
+										style={{ fontSize: '0.8rem', padding: '4px 12px' }}
 									>
-										{badge}
+										{badge.label}
 									</span>
 								))}
 							</div>
@@ -181,7 +187,7 @@ const VideoPlayer = ({ playerHasProfileVideo, onVideoError }) => {
 			controls={false}
 			playing={playing}
 			width="100%"
-			height="450px"
+			height="100%"
 			onError={onVideoError}
 		/>
 	);
@@ -210,17 +216,44 @@ const VideoUpperRow = ({
 	}
 
 	return (
-		<div className="react-player-wrapper">
-			<VideoPlayer
-				playerHasProfileVideo={playerHasProfileVideo}
-				onVideoError={() => setVideoFailed(true)}
-			/>
-			<div className="current-bid-price">
-				<CountUp start={previousBidPrice ?? 0} end={currentBidPrice} duration={1} />
+		<div
+			className={`player-stage-frame ${
+				currentPlayer?.GameChanger ? 'stage-game-changer' : ''
+			}`}
+		>
+			<div className="react-player-wrapper">
+				<VideoPlayer
+					playerHasProfileVideo={playerHasProfileVideo}
+					onVideoError={() => setVideoFailed(true)}
+				/>
+				<div className="current-bid-price">
+					<span className="bid-ticker-label">Current Bid</span>
+					<CountUp start={previousBidPrice ?? 0} end={currentBidPrice} duration={0.8} />
+				</div>
 			</div>
 		</div>
 	);
 };
+
+const StageEmblemIcon = ({ isComplete }) =>
+	isComplete ? (
+		<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+			<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+			<path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+			<path d="M4 22h16" />
+			<path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+			<path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+			<path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+		</svg>
+	) : (
+		<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+			<path d="m14.5 12.5-8 8a2.119 2.119 0 1 1-3-3l8-8" />
+			<path d="m16 16 6-6" />
+			<path d="m8 8 6-6" />
+			<path d="m9 7 8 8" />
+			<path d="m21 11-8-8" />
+		</svg>
+	);
 
 const PlayerCard = () => {
 	const dispatch = useDispatch();
@@ -242,7 +275,6 @@ const PlayerCard = () => {
 		isApiMode,
 		isInitialized,
 		roundNumber,
-		playerIndexFromJson,
 		statusMessage,
 	} = useSelector((state) => state.store);
 
@@ -290,14 +322,12 @@ const PlayerCard = () => {
 		if (e?.preventDefault) e.preventDefault();
 		if (disableNext || isProcessing) return;
 
-		// If no player is currently on screen, directly load the next unsold player
 		if (!currentPlayer) {
 			dispatch(nextPlayerAction());
 			dispatch(setLocalStorage());
 			return;
 		}
 
-		// Otherwise confirm before skipping the active player into pending
 		setShowNextFetchModal(true);
 	};
 
@@ -334,6 +364,7 @@ const PlayerCard = () => {
 	const isLoading = !isInitialized && initialPlayerList.length === 0 && initialTeamList.length === 0;
 	const playerHasProfileVideo = Boolean(currentPlayer?.Video);
 	const canStartPending = shouldStartForPending && pendingPlayers.length > 0;
+	const activeBadges = getPlayerRoleBadges(currentPlayer);
 
 	const alertVariantMap = {
 		error: 'danger',
@@ -377,14 +408,23 @@ const PlayerCard = () => {
 	);
 
 	return (
-		<div className="container left-c" style={{ paddingTop: '10px' }}>
+		<div className="container left-c">
+			<div className="studio-header">
+				<div className="studio-brand">
+					<span className="live-dot" />
+					<span>Premier Auction</span>
+				</div>
+				<div className="studio-round-pill">
+					Round {roundNumber} &bull; {soldPlayers.length}/{masterList.length} Sold
+				</div>
+			</div>
+
 			{statusMessage?.text && (
 				<Alert
 					variant={alertVariantMap[statusMessage.type] || 'info'}
 					dismissible
 					onClose={() => dispatch(clearStatusMessage())}
-					className="py-2 px-3 mb-2 text-start"
-					style={{ fontSize: '0.9rem' }}
+					className="auction-status-alert py-2 px-3 mb-2 text-start"
 				>
 					{statusMessage.text}
 				</Alert>
@@ -392,33 +432,31 @@ const PlayerCard = () => {
 
 			{!currentPlayer ? (
 				<div className="rowX upper-row">
-					<div
-						className="d-flex flex-column justify-content-center align-items-center p-4 text-white mb-3"
-						style={{
-							minHeight: '360px',
-							background: 'rgba(14, 0, 69, 0.85)',
-							borderRadius: '12px',
-						}}
-					>
+					<div className="stage-hero-card">
+						<div className="stage-emblem">
+							<StageEmblemIcon isComplete={!isLoading && unsoldCount === 0} />
+						</div>
+
 						{isLoading ? (
-							<h3>Loading auction data...</h3>
+							<h3 className="stage-hero-title">Loading auction data...</h3>
 						) : unsoldCount === 0 ? (
 							<>
-								<h2 className="fw-bold mb-2">Auction Complete</h2>
-								<p className="mb-0" style={{ fontSize: '1.1rem' }}>
-									All {soldPlayers.length} players have been auctioned.
+								<h2 className="stage-hero-title">Auction Complete</h2>
+								<p className="stage-hero-sub">
+									All {soldPlayers.length} players have been auctioned across all squads.
 								</p>
 							</>
 						) : roundCompleted && pendingPlayers.length > 0 ? (
 							<>
-								<h2 className="fw-bold mb-2">Round {roundNumber} Complete</h2>
-								<p className="mb-3" style={{ fontSize: '1.2rem' }}>
+								<h2 className="stage-hero-title">Round {roundNumber} Complete</h2>
+								<p className="stage-hero-sub">
 									{pendingPlayers.length} skipped player
 									{pendingPlayers.length === 1 ? '' : 's'} ready for the next round.
 								</p>
 								<Button
 									variant="warning"
 									size="lg"
+									className="fw-bold mb-3"
 									disabled={isProcessing}
 									onClick={handlePendingListStartClick}
 								>
@@ -427,53 +465,49 @@ const PlayerCard = () => {
 							</>
 						) : (
 							<>
-								<h2 className="fw-bold mb-2">Select a Player to Auction</h2>
-								<p className="mb-3" style={{ fontSize: '1.05rem', opacity: 0.9 }}>
-									Search and pick a player from the dropdown below to start bidding.
+								<h2 className="stage-hero-title">Select a Player to Auction</h2>
+								<p className="stage-hero-sub">
+									Search by name or use category shortcuts below to bring a player to the stage.
 								</p>
-								<div className="d-flex gap-3 flex-wrap justify-content-center mb-2">
-									<span className="badge bg-info text-dark fs-6">
-										Unsold: {unsoldCount}
-									</span>
-									<span className="badge bg-success fs-6">
-										Sold: {soldPlayers.length}
-									</span>
-									{pendingPlayers.length > 0 && (
-										<span className="badge bg-warning text-dark fs-6">
-											Pending: {pendingPlayers.length}
-										</span>
-									)}
-								</div>
-								{lastPlayerBought && (
-									<div
-										className="mt-3 px-3 py-2"
-										style={{
-											background: 'rgba(255, 255, 255, 0.12)',
-											borderRadius: '8px',
-											fontSize: '0.95rem',
-										}}
-									>
-										Last Sold: <strong>{lastPlayerBought.Name}</strong>
-										{lastPlayerBought.SoldToTeam
-											? ` → ${lastPlayerBought.SoldToTeam}`
-											: ''}{' '}
-										({lastPlayerBought.SoldFor})
-									</div>
-								)}
 							</>
+						)}
+
+						{!isLoading && (
+							<div className="kpi-grid">
+								<div className="kpi-tile kpi-unsold">
+									<span className="kpi-value">{unsoldCount}</span>
+									<span className="kpi-label">Unsold</span>
+								</div>
+								<div className="kpi-tile kpi-sold">
+									<span className="kpi-value">{soldPlayers.length}</span>
+									<span className="kpi-label">Sold</span>
+								</div>
+								<div className="kpi-tile kpi-pending">
+									<span className="kpi-value">{pendingPlayers.length}</span>
+									<span className="kpi-label">Pending</span>
+								</div>
+							</div>
+						)}
+
+						{lastPlayerBought && (
+							<div className="last-sold-ticker">
+								Last Sold: <strong>{lastPlayerBought.Name}</strong>
+								{lastPlayerBought.SoldToTeam
+									? ` → ${lastPlayerBought.SoldToTeam}`
+									: ''}{' '}
+								for <strong>{lastPlayerBought.SoldFor}</strong>
+							</div>
 						)}
 					</div>
 
 					<div className="col player-info pl-0">
-						<Row className="slider-btns mb-3 align-items-center">
-							<Col sm={2}>
-								<MoreOption playerHasProfileVideo={false} />
-							</Col>
-							<Col className="text-white text-start" style={{ fontSize: '0.95rem' }}>
+						<div className="stage-toolbar-row">
+							<MoreOption playerHasProfileVideo={false} />
+							<div className="stage-toolbar-stats">
 								Round {roundNumber} &bull; Unsold: {unsoldCount} &bull; Pending:{' '}
 								{pendingPlayers.length}
-							</Col>
-						</Row>
+							</div>
+						</div>
 						{actionControlsBlock}
 					</div>
 				</div>
@@ -495,129 +529,70 @@ const PlayerCard = () => {
 					)}
 
 					<div className="col player-info pl-0">
-						<Row className="slider-btns mb-4">
-							<Col className="numeric-row">
-								<Row className="gap-1 btns-c">
-									<Col sm={1}>
-										<MoreOption playerHasProfileVideo={playerHasProfileVideo} />
-									</Col>
-									<Col className="horiz-btn-col px-0">
-										<Button
-											className="five-btn"
-											onClick={() =>
-												dispatch(setCurrentBidPrice(currentBidPrice - 50))
-											}
-										>
-											-50
-										</Button>
-									</Col>
-									<Col className="horiz-btn-col px-0">
-										<Button
-											className="five-btn"
-											onClick={() =>
-												dispatch(setCurrentBidPrice(currentBidPrice - 10))
-											}
-										>
-											-10
-										</Button>
-									</Col>
-									<Col className="horiz-btn-col px-0">
-										<Button
-											className="five-btn"
-											onClick={() =>
-												dispatch(setCurrentBidPrice(currentBidPrice - 5))
-											}
-										>
-											-5
-										</Button>
-									</Col>
-									<Col className="horiz-btn-col col-2 px-0">
-										<div>
-											<Row>
-												<Col className="px-0">
-													<Button
-														className="one-btn"
-														onClick={() =>
-															dispatch(
-																setCurrentBidPrice(
-																	currentBidPrice - 1
-																)
-															)
-														}
-													>
-														-
-													</Button>
-												</Col>
-												<Col className="px-0">
-													<Button
-														className="one-btn"
-														onClick={() =>
-															dispatch(
-																setCurrentBidPrice(
-																	currentBidPrice + 1
-																)
-															)
-														}
-													>
-														+
-													</Button>
-												</Col>
-											</Row>
-										</div>
-									</Col>
-									<Col className="horiz-btn-col px-0">
-										<Button
-											className="five-btn"
-											onClick={() =>
-												dispatch(setCurrentBidPrice(currentBidPrice + 5))
-											}
-										>
-											+5
-										</Button>
-									</Col>
-									<Col className="horiz-btn-col px-0">
-										<Button
-											className="five-btn"
-											onClick={() =>
-												dispatch(setCurrentBidPrice(currentBidPrice + 10))
-											}
-										>
-											+10
-										</Button>
-									</Col>
-									<Col className="horiz-btn-col px-0">
-										<Button
-											className="five-btn"
-											onClick={() =>
-												dispatch(setCurrentBidPrice(currentBidPrice + 50))
-											}
-										>
-											+50
-										</Button>
-									</Col>
-								</Row>
-							</Col>
-						</Row>
+						<div className="player-identity-bar">
+							<div className="player-identity-name">{currentPlayer.Name}</div>
+							<div className="player-identity-meta">
+								{activeBadges.map((b) => (
+									<span key={b.label} className={`role-pill ${b.cls}`}>
+										{b.label}
+									</span>
+								))}
+								{currentPlayer.Age && <span>Age {currentPlayer.Age}</span>}
+							</div>
+						</div>
 
-						<div
-							className="text-white mb-2 px-2 py-1 d-flex justify-content-between align-items-center"
-							style={{
-								background: 'rgba(14, 0, 69, 0.7)',
-								borderRadius: '6px',
-								fontSize: '0.85rem',
-							}}
-						>
-							<span className="fw-bold">{currentPlayer.Name}</span>
-							<span>
-								Round {roundNumber} &bull;{' '}
-								{playerIndexFromJson >= 0
-									? `${Math.min(
-										playerIndexFromJson + 1,
-										initialPlayerList.length
-									)}/${initialPlayerList.length}`
-									: `Unsold: ${unsoldCount}`}{' '}
-								&bull; Pending: {pendingPlayers.length}
-							</span>
+						<div className="bid-controls-dock">
+							<MoreOption playerHasProfileVideo={playerHasProfileVideo} />
+							<div className="bid-controls-buttons">
+								<Button
+									className="bid-btn bid-btn-dec"
+									onClick={() => dispatch(setCurrentBidPrice(currentBidPrice - 50))}
+								>
+									-50
+								</Button>
+								<Button
+									className="bid-btn bid-btn-dec"
+									onClick={() => dispatch(setCurrentBidPrice(currentBidPrice - 10))}
+								>
+									-10
+								</Button>
+								<Button
+									className="bid-btn bid-btn-dec"
+									onClick={() => dispatch(setCurrentBidPrice(currentBidPrice - 5))}
+								>
+									-5
+								</Button>
+								<Button
+									className="bid-btn bid-btn-step"
+									onClick={() => dispatch(setCurrentBidPrice(currentBidPrice - 1))}
+								>
+									-
+								</Button>
+								<Button
+									className="bid-btn bid-btn-step"
+									onClick={() => dispatch(setCurrentBidPrice(currentBidPrice + 1))}
+								>
+									+
+								</Button>
+								<Button
+									className="bid-btn bid-btn-inc"
+									onClick={() => dispatch(setCurrentBidPrice(currentBidPrice + 5))}
+								>
+									+5
+								</Button>
+								<Button
+									className="bid-btn bid-btn-inc"
+									onClick={() => dispatch(setCurrentBidPrice(currentBidPrice + 10))}
+								>
+									+10
+								</Button>
+								<Button
+									className="bid-btn bid-btn-inc"
+									onClick={() => dispatch(setCurrentBidPrice(currentBidPrice + 50))}
+								>
+									+50
+								</Button>
+							</div>
 						</div>
 
 						{actionControlsBlock}

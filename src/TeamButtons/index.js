@@ -27,6 +27,18 @@ import {
     updateTeamList,
 } from "../services";
 
+const isLightHexColor = (hex) => {
+    if (!hex || typeof hex !== "string") return false;
+    const cleaned = hex.replace("#", "").trim();
+    if (cleaned.length !== 6) return false;
+    const r = parseInt(cleaned.substring(0, 2), 16);
+    const g = parseInt(cleaned.substring(2, 4), 16);
+    const b = parseInt(cleaned.substring(4, 6), 16);
+    if ([r, g, b].some(Number.isNaN)) return false;
+    const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    return luminance > 0.62;
+};
+
 const ConfirmBuyPlayerModal = ({
     show,
     handleYes,
@@ -40,25 +52,29 @@ const ConfirmBuyPlayerModal = ({
     if (!currentPlayer) return null;
 
     return (
-        <Modal className="text-center" show={show} onHide={() => setShowModal(false)}>
+        <Modal
+            className="text-center"
+            show={show}
+            onHide={() => !isSubmitting && setShowModal(false)}
+            centered
+        >
             <Modal.Header className="justify-content-center">
-                <Modal.Title className="fs-2">Confirm ?</Modal.Title>
+                <Modal.Title className="fs-2">Confirm Purchase</Modal.Title>
             </Modal.Header>
 
             <Modal.Body>
-                <p className="fs-2">Confirming to buy player?</p>
-                <p className="fs-2 fw-bold">
-                    <span className="clr-primary">{teamNamePassed}</span> wants:
+                <p className="fs-5 text-secondary mb-2">Confirming to buy player?</p>
+                <p className="fs-4 fw-bold mb-1">
+                    <span className="clr-primary">{teamNamePassed}</span> acquires
                 </p>
-                <p className="fs-2 fw-bold">
-                    <span className="clr-secondary">{currentPlayer.Name}</span> for amount:
+                <p className="fs-3 fw-bold mb-2">
+                    <span className="clr-secondary">{currentPlayer.Name}</span>
                 </p>
-                <p className="fs-2 fw-bold clr-tertiary">{currentBidPrice}</p>
+                <p className="fs-2 fw-bold clr-tertiary mb-0">{currentBidPrice}</p>
             </Modal.Body>
 
             <Modal.Footer className="justify-content-center">
                 <Button
-                    className="fs-2"
                     variant="primary"
                     disabled={isSubmitting}
                     onClick={(e) => handleYes(e)}
@@ -66,7 +82,6 @@ const ConfirmBuyPlayerModal = ({
                     {isSubmitting ? "Saving..." : "Yes"}
                 </Button>
                 <Button
-                    className="fs-2"
                     variant="secondary"
                     disabled={isSubmitting}
                     onClick={handleNo}
@@ -94,25 +109,25 @@ const ConfirmDeletePlayerModal = ({
         <Modal
             className="text-center"
             show={Boolean(show)}
-            onHide={() => setShowModal(null)}
+            onHide={() => !isSubmitting && setShowModal(null)}
+            centered
         >
             <Modal.Header className="justify-content-center">
-                <Modal.Title className="fs-2">Confirm ?</Modal.Title>
+                <Modal.Title className="fs-2">Remove Player?</Modal.Title>
             </Modal.Header>
 
             <Modal.Body>
-                <p className="fs-2">Confirming to delete</p>
-                <p className="fs-2 fw-bold">
-                    <span className="clr-primary">{player.Name}</span> from
+                <p className="fs-5 text-secondary mb-2">Confirming to delete</p>
+                <p className="fs-3 fw-bold mb-1">
+                    <span className="clr-primary">{player.Name}</span>
                 </p>
-                <p className="fs-2 fw-bold">
-                    <span className="clr-secondary">{team.Name}</span>?
+                <p className="fs-5 mb-0">
+                    from <span className="clr-secondary fw-bold">{team.Name}</span>?
                 </p>
             </Modal.Body>
 
             <Modal.Footer className="justify-content-center">
                 <Button
-                    className="fs-2"
                     variant="primary"
                     disabled={isSubmitting}
                     onClick={() => handleYes({ team, player })}
@@ -120,7 +135,6 @@ const ConfirmDeletePlayerModal = ({
                     {isSubmitting ? "Deleting..." : "Yes"}
                 </Button>
                 <Button
-                    className="fs-2"
                     variant="secondary"
                     disabled={isSubmitting}
                     onClick={handleNo}
@@ -155,6 +169,7 @@ const MatchListModal = ({ show, setShowModal }) => {
             className="text-center"
             show={Boolean(show)}
             onHide={() => setShowModal(false)}
+            centered
         >
             <Modal.Header className="justify-content-center">
                 <Modal.Title className="fs-2">List of matches</Modal.Title>
@@ -198,6 +213,7 @@ const CaptainsModal = ({ show, setShowModal }) => {
             className="text-center"
             show={Boolean(show)}
             onHide={() => setShowModal(false)}
+            centered
         >
             <Modal.Header className="justify-content-center">
                 <Modal.Title className="fs-2">Select Captains</Modal.Title>
@@ -445,6 +461,11 @@ const TeamButtons = () => {
                     const teamPlayers = Array.isArray(team.Players) ? team.Players : [];
                     const teamBudget = Number(team.Amount_Assigned) || MAX_AMOUNT;
                     const teamSpent = Math.max(0, Number(team.Amount_Used) || 0);
+                    const remainingBudget = Math.max(0, teamBudget - teamSpent);
+                    const spentPct = Math.min(100, Math.round((teamSpent / teamBudget) * 100));
+
+                    const isLightBg = isLightHexColor(team.Color);
+                    const headerTextColor = isLightBg ? "#0b1120" : "#ffffff";
 
                     const currentPlayerId = getEntityId(currentPlayer);
                     const alreadySoldPlayer = Boolean(
@@ -461,10 +482,9 @@ const TeamButtons = () => {
                         Boolean(currentPlayerId) &&
                         teamPlayers.some((obj) => getEntityId(obj) === currentPlayerId);
 
-                    const isBtnDisabled =
+                    const isRoleOrStateBlocked =
                         !currentPlayer ||
                         currentBidPrice <= 0 ||
-                        teamBudget - teamSpent < currentBidPrice ||
                         checkFemaleOrSenior({
                             currentTeam: team,
                             currentPlayer,
@@ -475,6 +495,13 @@ const TeamButtons = () => {
                         alreadyBoughtPlayer ||
                         alreadySoldPlayer;
 
+                    const isDirectlyOverBudget =
+                        Boolean(currentPlayer) &&
+                        currentBidPrice > 0 &&
+                        teamBudget - teamSpent < currentBidPrice;
+
+                    const isBtnDisabled = isRoleOrStateBlocked || isDirectlyOverBudget;
+
                     const { cantBuyCurrentPlayer: budgetWarning } =
                         calculatePredictedSpend({
                             team,
@@ -482,191 +509,208 @@ const TeamButtons = () => {
                             currentBidPrice,
                         });
 
-                    const cantBuyCurrentPlayer = isBtnDisabled ? false : budgetWarning;
+                    const cantBuyCurrentPlayer =
+                        !isRoleOrStateBlocked && (isDirectlyOverBudget || budgetWarning);
+
+                    const budgetWarningTooltip = isDirectlyOverBudget
+                        ? `Over budget: bid (${currentBidPrice}) exceeds remaining balance (${Math.round(
+                            remainingBudget
+                        )})`
+                        : "This bid price can't be accommodated while filling minimum required squad slots";
 
                     return (
-                        <div key={teamId} className="main-col team-col pr-0">
-                            <div>
-                                <div>
-                                    <button
-                                        type="button"
-                                        className={`btn btn-primary team-action-button fs-1dot5 ${team.Color}`}
-                                        disabled={isBtnDisabled}
-                                        name={team.Name}
-                                        style={{
-                                            backgroundColor: team.Color,
-                                            borderColor: team.Color,
-                                        }}
-                                        onClick={(e) => handleClickBuyTeam(e, team)}
-                                    >
-                                        <div className="team-btn-row">
-                                            <div className="team-name text-left">
-                                                {team.Name}
+                            <div
+                                key={teamId}
+                                className="main-col team-col"
+                                title={cantBuyCurrentPlayer ? budgetWarningTooltip : undefined}
+                            >
+                                <button
+                                    type="button"
+                                    className="btn team-action-button"
+                                    disabled={isBtnDisabled}
+                                    name={team.Name}
+                                    style={{
+                                        backgroundColor: team.Color,
+                                        color: headerTextColor,
+                                    }}
+                                    onClick={(e) => handleClickBuyTeam(e, team)}
+                                >
+                                    <div className="team-btn-row">
+                                        <div className="team-header-left">
+                                            <div className="team-name-line">
+                                                <span className="team-name">{team.Name}</span>
+                                                <span
+                                                    className="team-squad-count"
+                                                    style={{
+                                                        color: headerTextColor,
+                                                        backgroundColor: isLightBg
+                                                            ? "rgba(0,0,0,0.12)"
+                                                            : "rgba(0,0,0,0.28)",
+                                                    }}
+                                                >
+                                                    {teamPlayers.length}/{MIN_PLAYER_COUNT}
+                                                </span>
                                             </div>
-                                            <div className="team-coins text-right pl-0">
-                                                <div className="rodw">
-                                                    <div className="col">
-                                                        <div
-                                                            className={`${
-                                                                cantBuyCurrentPlayer
-                                                                    ? "cant-buy"
-                                                                    : ""
-                                                            }`}
-                                                        >
-                                                            {cantBuyCurrentPlayer && (
-                                                                <span title="This bid price can't be accommodated while filling minimum required squad slots">
-                                                                    <img
-                                                                        className="warning-icon"
-                                                                        src="./Images/warning.svg"
-                                                                        width={20}
-                                                                        height={20}
-                                                                        alt="budget warning"
-                                                                    />
-                                                                </span>
-                                                            )}
-                                                            <span className="team-coins-spent">
-                                                                {Math.round(teamSpent)}
-                                                            </span>
-                                                            /
-                                                            <span className="team-coins-total">
-                                                                {teamBudget}
-                                                            </span>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
+                                            {team.TeamName && (
+                                                <span className="team-subtitle">{team.TeamName}</span>
+                                            )}
                                         </div>
-                                    </button>
-                                </div>
-                            </div>
-                            <div className="team-player-list">
-                                <div className="team-players-bg" />
-                                <div className="team-players-bg-fill" />
-                                <div>
+
+                                        <div className="team-coins">
+                                            <div
+                                                className={`team-coins-main ${cantBuyCurrentPlayer ? "cant-buy" : ""
+                                                    }`}
+                                            >
+                                                {cantBuyCurrentPlayer && (
+                                                <span title={budgetWarningTooltip}>
+                                                    <img
+                                                        className="warning-icon"
+                                                        src="./Images/warning.svg"
+                                                        width={18}
+                                                        height={18}
+                                                        alt="budget warning"
+                                                    />
+                                                </span>
+                                            )}
+                                            <span className="team-coins-spent">
+                                                {Math.round(teamSpent)}
+                                            </span>
+                                            <span className="team-coins-total">
+                                                /{teamBudget}
+                                            </span>
+                                        </div>
+                                        <div className="team-coins-left">
+                                            {Math.round(remainingBudget)} left
+                                        </div>
+                                    </div>
+                                        </div>
+
+                                        <div className="team-budget-bar">
+                                            <div
+                                                className="team-budget-bar-fill"
+                                                style={{
+                                                    width: `${spentPct}%`,
+                                                    backgroundColor: isLightBg
+                                                        ? "rgba(11, 17, 32, 0.55)"
+                                                        : "rgba(255, 255, 255, 0.78)",
+                                                }}
+                                            />
+                                        </div>
+                                </button>
+
+                                <div className="team-player-list">
                                     <RenderPlayersAndSlots
                                         team={team}
+                                        isLightBg={isLightBg}
+                                        headerTextColor={headerTextColor}
                                         setDeleteModal={setDeleteModal}
                                     />
                                 </div>
                             </div>
-                        </div>
-                    );
+                            );
                 })}
-            </div>
+                        </div>
         </div>
-    );
+            );
 };
 
-const RenderPlayersAndSlots = ({ team, setDeleteModal }) => {
+            const RenderPlayersAndSlots = ({team, isLightBg, headerTextColor, setDeleteModal}) => {
     const teamPlayers = Array.isArray(team?.Players) ? team.Players : [];
-    const totalSlots = Math.max(MIN_PLAYER_COUNT, teamPlayers.length);
+            const totalSlots = Math.max(MIN_PLAYER_COUNT, teamPlayers.length);
 
-    const renderPlayers = Array.from({ length: totalSlots }, (_, index) =>
-        teamPlayers[index] ? teamPlayers[index] : { key: `empty-${index}` }
-    );
+            const renderPlayers = Array.from({length: totalSlots }, (_, index) =>
+            teamPlayers[index] ? teamPlayers[index] : {key: `empty-${index}` }
+            );
 
-    return (
-        <>
-            {renderPlayers.map((player, index) => {
-                if (player?.key && String(player.key).startsWith("empty-")) {
-                    return (
-                        <div
-                            key={player.key}
-                            className="player-entry empty-row row mx-1"
-                        >
-                            <div className="player-name col col-10 text-left " />
-                            <div className="player-coins col col-2 text-right pl-0" />
-                        </div>
-                    );
-                }
-
-                const playerId = getEntityId(player);
-                if (playerId) {
-                    const nameParts = String(player.Name || "")
-                        .trim()
-                        .split(/\s+/)
-                        .filter(Boolean);
-                    const firstName = nameParts[0] || "";
-                    const lastName = nameParts.slice(1).join(" ");
-                    const formattedLastName =
-                        lastName.length < 10
-                            ? lastName
-                            : `${lastName.substring(0, 10)}...`;
-
-                    return (
-                        <div
-                            key={`${playerId}-${index}`}
-                            className={`player-entry row mx-1 ${
-                                player.Gender === "F"
-                                    ? "pale-yellow-bg"
-                                    : player.Gender === "S"
-                                    ? "green-bg"
-                                    : ""
-                            }`}
-                            style={{
-                                background: `linear-gradient(90deg, ${
-                                    player.Gender === "F"
-                                        ? "rgba(252,201,246,0.9)"
-                                        : player.Gender === "S"
-                                        ? "rgba(131,247,113,0.9)"
-                                        : "rgba(255,255,255,0.9)"
-                                } 0%, rgba(255,255,255,0.9) 74%, ${team.Color} 100%)`,
-                            }}
-                        >
-                            <div className="player-name col col-10 text-align-left pr-0">
-                                <span
-                                    className="first-name"
-                                    style={{ color: team.Color }}
-                                >
-                                    {firstName}
-                                    <span
-                                        className="first-name-bg"
-                                        style={{ color: team.Color }}
-                                    />
-                                </span>
-                                {formattedLastName && (
-                                    <>
-                                        &nbsp;&nbsp;
-                                        <span
-                                            className={`${
-                                                player.Gender === "F"
-                                                    ? "female-lastname"
-                                                    : ""
-                                            }`}
-                                        >
-                                            {formattedLastName}
-                                        </span>
-                                    </>
-                                )}
-                                &nbsp;&nbsp;
-                                <span className="icon-wrap">
-                                    {player.Captain ? (
-                                        <span className="captain" />
-                                    ) : player.GameChanger ? (
-                                        <span className="star" />
-                                    ) : null}
-                                </span>
+            return (
+            <>
+                {renderPlayers.map((player, index) => {
+                    if (player?.key && String(player.key).startsWith("empty-")) {
+                        return (
+                            <div key={player.key} className="player-entry empty-row">
+                                <span>Open Slot {index + 1}</span>
+                                <span>&mdash;</span>
                             </div>
-                            <div className="player-coins col col-2 text-right pl-0">
-                                {player.SoldFor}
-                            </div>
+                        );
+                    }
+
+                    const playerId = getEntityId(player);
+                    if (playerId) {
+                        const nameParts = String(player.Name || "")
+                            .trim()
+                            .split(/\s+/)
+                            .filter(Boolean);
+                        const firstName = nameParts[0] || "";
+                        const lastName = nameParts.slice(1).join(" ");
+                        const formattedLastName =
+                            lastName.length < 12
+                                ? lastName
+                                : `${lastName.substring(0, 12)}...`;
+
+                        const rowClass =
+                            player.Gender === "F"
+                                ? "female-row"
+                                : player.Gender === "S"
+                                    ? "senior-row"
+                                    : "";
+
+                        return (
                             <div
-                                className="del-btn display-none col col-1"
-                                onClick={(e) => {
-                                    e.preventDefault();
-                                    setDeleteModal({ team, player });
-                                }}
+                                key={`${playerId}-${index}`}
+                                className={`player-entry ${rowClass}`}
+                                style={{ borderLeftColor: team.Color }}
                             >
-                                X
-                            </div>
-                        </div>
-                    );
-                }
+                                <div className="player-name">
+                                    <span className="first-name">{firstName}</span>
+                                    {formattedLastName && (
+                                        <span className="last-name">{formattedLastName}</span>
+                                    )}
+                                    <span className="icon-wrap">
+                                        {player.Captain ? (
+                                            <span className="captain-badge" title="Captain">
+                                                C
+                                            </span>
+                                        ) : player.GameChanger ? (
+                                            <span className="gc-badge" title="Game Changer">
+                                                &#9733;
+                                            </span>
+                                        ) : null}
+                                    </span>
+                                </div>
 
-                return null;
-            })}
-        </>
-    );
+                                <div className="player-right">
+                                    <span
+                                        className="player-coins"
+                                        style={{
+                                            backgroundColor: isLightBg
+                                                ? team.Color
+                                                : `${team.Color}cc`,
+                                            color: headerTextColor,
+                                        }}
+                                    >
+                                        {player.SoldFor}
+                                    </span>
+                                    <button
+                                        type="button"
+                                        className="del-btn"
+                                        title={`Remove ${player.Name}`}
+                                        aria-label={`Remove ${player.Name}`}
+                                        onClick={(e) => {
+                                            e.preventDefault();
+                                            setDeleteModal({ team, player });
+                                        }}
+                                    >
+                                        &times;
+                                    </button>
+                                </div>
+                            </div>
+                        );
+                    }
+
+                    return null;
+                })}
+            </>
+            );
 };
 
-export default TeamButtons;
+            export default TeamButtons;
