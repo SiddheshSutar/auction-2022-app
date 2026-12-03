@@ -433,7 +433,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-width: 118px;
+  min-width: 124px;
   padding: 8px 18px 10px;
   border-radius: 16px;
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.96) 100%);
@@ -445,6 +445,8 @@
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   backdrop-filter: blur(10px);
+  animation: bidAmbientGlow 3.2s ease-in-out infinite;
+  will-change: transform, box-shadow;
 }
 
 [data-theme="dark"] .current-bid-price {
@@ -454,7 +456,32 @@
   color: #ffffff;
 }
 
+.bid-shimmer-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bid-shimmer-track::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -70%;
+  width: 48%;
+  height: 140%;
+  background: linear-gradient(105deg,
+      transparent 0%,
+      rgba(245, 180, 35, 0.26) 50%,
+      transparent 100%);
+  transform: skewX(-18deg);
+  animation: bidSheenSweep 4.2s ease-in-out infinite;
+}
+
 .bid-ticker-label {
+  position: relative;
+  z-index: 2;
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 1.5px;
@@ -465,6 +492,253 @@
 
 [data-theme="dark"] .bid-ticker-label {
   color: #fbbf24;
+}
+
+.bid-ticker-value {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+}
+
+/* Bid Increase / Decrease Elastic Pop */
+.current-bid-price.bid-bump-up-a {
+  animation: bidPopUpA 0.48s cubic-bezier(0.22, 1.35, 0.36, 1), bidAmbientGlow 3.2s ease-in-out 0.5s infinite;
+}
+
+.current-bid-price.bid-bump-up-b {
+  animation: bidPopUpB 0.48s cubic-bezier(0.22, 1.35, 0.36, 1), bidAmbientGlow 3.2s ease-in-out 0.5s infinite;
+}
+
+.current-bid-price.bid-bump-down-a {
+  animation: bidPopDownA 0.36s ease-out, bidAmbientGlow 3.2s ease-in-out 0.4s infinite;
+}
+
+.current-bid-price.bid-bump-down-b {
+  animation: bidPopDownB 0.36s ease-out, bidAmbientGlow 3.2s ease-in-out 0.4s infinite;
+}
+
+/* Max Bid Reached State */
+.current-bid-price.bid-max-reached {
+  border-color: #d97706;
+  animation: bidMaxPulse 1.4s ease-in-out infinite;
+}
+
+.current-bid-price.bid-max-reached .bid-ticker-label {
+  color: #dc2626;
+}
+
+[data-theme="dark"] .current-bid-price.bid-max-reached .bid-ticker-label {
+  color: #fde047;
+}
+
+/* Expanding Shockwave Pulse Ring on Bid Change */
+.bid-pulse-ring {
+  position: absolute;
+  inset: -2px;
+  border-radius: 17px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bid-pulse-ring-up {
+  border: 2.5px solid #22c55e;
+  animation: bidRingExpand 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.bid-pulse-ring-down {
+  border: 2.5px solid #f43f5e;
+  animation: bidRingExpand 0.5s ease-out forwards;
+}
+
+/* Floating +Delta / -Delta Pill */
+.bid-delta-pill {
+  position: absolute;
+  top: -14px;
+  right: 10px;
+  z-index: 6;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.3px;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+  animation: bidDeltaFloat 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.bid-delta-up {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  color: #ffffff;
+}
+
+.bid-delta-down {
+  background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
+  color: #ffffff;
+}
+
+@keyframes bidAmbientGlow {
+
+  0%,
+  100% {
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18), 0 0 14px rgba(245, 158, 11, 0.22);
+  }
+
+  50% {
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.22), 0 0 26px rgba(245, 158, 11, 0.48);
+  }
+}
+
+@keyframes bidSheenSweep {
+
+  0%,
+  65% {
+    left: -75%;
+    opacity: 0;
+  }
+
+  75% {
+    opacity: 1;
+  }
+
+  100% {
+    left: 135%;
+    opacity: 0;
+  }
+}
+
+@keyframes bidPopUpA {
+  0% {
+    transform: scale(1);
+  }
+
+  35% {
+    transform: scale(1.13) translateY(-3px);
+    border-color: #22c55e;
+  }
+
+  68% {
+    transform: scale(0.97);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes bidPopUpB {
+  0% {
+    transform: scale(1);
+  }
+
+  35% {
+    transform: scale(1.13) translateY(-3px);
+    border-color: #22c55e;
+  }
+
+  68% {
+    transform: scale(0.97);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes bidPopDownA {
+  0% {
+    transform: scale(1);
+  }
+
+  35% {
+    transform: scale(0.93) translateX(-3px);
+    border-color: #f43f5e;
+  }
+
+  70% {
+    transform: scale(1.02) translateX(2px);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes bidPopDownB {
+  0% {
+    transform: scale(1);
+  }
+
+  35% {
+    transform: scale(0.93) translateX(-3px);
+    border-color: #f43f5e;
+  }
+
+  70% {
+    transform: scale(1.02) translateX(2px);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes bidMaxPulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 10px 28px rgba(217, 119, 6, 0.3), 0 0 20px rgba(245, 158, 11, 0.45);
+  }
+
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 14px 36px rgba(217, 119, 6, 0.45), 0 0 34px rgba(251, 191, 36, 0.72);
+  }
+}
+
+@keyframes bidRingExpand {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: scale(1.24, 1.32);
+    opacity: 0;
+  }
+}
+
+@keyframes bidDeltaFloat {
+  0% {
+    transform: translateY(8px) scale(0.85);
+    opacity: 0;
+  }
+
+  20% {
+    transform: translateY(-2px) scale(1.06);
+    opacity: 1;
+  }
+
+  75% {
+    transform: translateY(-16px) scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-26px) scale(0.92);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .current-bid-price,
+  .bid-shimmer-track::after,
+  .bid-pulse-ring,
+  .bid-delta-pill {
+    animation: none !important;
+  }
 }
 
 .upper-has-video .current-bid-price {
@@ -487,7 +761,7 @@
 }
 
 .player-identity-name {
-  font-size: 1.05rem;
+  font-size: 1.2rem;
   font-weight: 800;
   color: var(--text-primary);
   text-align: left;
@@ -687,7 +961,7 @@
   margin-bottom: 8px;
 }
 
-.add-on-btns-row > * {
+.add-on-btns-row>* {
   font-size: 0.78rem;
 }
 
@@ -707,6 +981,7 @@
 }
 
 @media (max-width: 1024px) {
+
   .left-column,
   .left-c {
     height: auto;

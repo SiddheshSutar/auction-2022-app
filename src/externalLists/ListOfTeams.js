@@ -14,7 +14,7 @@ const teams = [
     {
         "id": "1",
         "Name": "Ninad Kudalkar",
-        "Logo": "./NonBg/ShivShambhu.png",
+        "Logo": "./NonBg/ShivShambhu.jpeg",
         "TeamName": "Shiv Shambhu",
         "Players": [],
         "Amount_Used": 0,

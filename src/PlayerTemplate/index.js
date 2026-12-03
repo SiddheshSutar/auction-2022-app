@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import './index.css';
 import { Alert, Modal, Button } from 'react-bootstrap';
 import { useSelector, useDispatch } from 'react-redux';
@@ -134,6 +134,66 @@ const getInitials = (name) => {
 	return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 };
 
+const BidPriceTicker = ({ currentBidPrice, previousBidPrice }) => {
+	const prevRef = useRef(currentBidPrice);
+	const [pulse, setPulse] = useState({ dir: null, delta: 0, tick: 0 });
+
+	useEffect(() => {
+		const prev = prevRef.current;
+		if (currentBidPrice !== prev) {
+			const delta = currentBidPrice - prev;
+			setPulse((p) => ({
+				dir: delta > 0 ? 'up' : 'down',
+				delta,
+				tick: p.tick + 1,
+			}));
+			prevRef.current = currentBidPrice;
+		}
+	}, [currentBidPrice]);
+
+	const isMaxBid = currentBidPrice >= MAX_BID_PRICE;
+	const animVariant =
+		pulse.tick > 0 && pulse.dir
+			? `bid-bump-${pulse.dir}-${pulse.tick % 2 === 0 ? 'a' : 'b'}`
+			: '';
+
+	return (
+		<div
+			className={`current-bid-price ${animVariant} ${
+				isMaxBid ? 'bid-max-reached' : ''
+			}`}
+		>
+			{pulse.tick > 0 && pulse.delta !== 0 && (
+				<span
+					key={`delta-${pulse.tick}`}
+					className={`bid-delta-pill ${
+						pulse.delta > 0 ? 'bid-delta-up' : 'bid-delta-down'
+					}`}
+					aria-hidden="true"
+				>
+					{pulse.delta > 0 ? `+${pulse.delta}` : pulse.delta}
+				</span>
+			)}
+			{pulse.tick > 0 && (
+				<span
+					key={`ring-${pulse.tick}`}
+					className={`bid-pulse-ring ${
+						pulse.dir === 'up' ? 'bid-pulse-ring-up' : 'bid-pulse-ring-down'
+					}`}
+					aria-hidden="true"
+				/>
+			)}
+			<span className="bid-shimmer-track" aria-hidden="true" />
+			<span className="bid-ticker-label">
+				{isMaxBid ? `Max Bid (${MAX_BID_PRICE})` : 'Current Bid'}
+			</span>
+			<span className="bid-ticker-value">
+				<CountUp start={previousBidPrice ?? 0} end={currentBidPrice} duration={0.65} />
+			</span>
+		</div>
+	);
+};
+
 const PlayerPhotoCard = ({ currentPlayer, currentBidPrice, previousBidPrice }) => {
 	const [imgFailed, setImgFailed] = useState(false);
 
@@ -149,12 +209,10 @@ const PlayerPhotoCard = ({ currentPlayer, currentBidPrice, previousBidPrice }) =
 				currentPlayer?.GameChanger ? 'stage-game-changer' : ''
 			}`}
 		>
-			<div className="current-bid-price">
-				<span className="bid-ticker-label">
-					{currentBidPrice >= MAX_BID_PRICE ? `Max Bid (${MAX_BID_PRICE})` : 'Current Bid'}
-				</span>
-				<CountUp start={previousBidPrice ?? 0} end={currentBidPrice} duration={0.8} />
-			</div>
+			<BidPriceTicker
+				currentBidPrice={currentBidPrice}
+				previousBidPrice={previousBidPrice}
+			/>
 			<div
 				id="player-image-div"
 				className={`pr-0 ${currentPlayer?.GameChanger ? 'game-changer' : ''}`}
@@ -260,12 +318,10 @@ const VideoUpperRow = ({
 					playerHasProfileVideo={playerHasProfileVideo}
 					onVideoError={() => setVideoFailed(true)}
 				/>
-				<div className="current-bid-price">
-					<span className="bid-ticker-label">
-						{currentBidPrice >= MAX_BID_PRICE ? `Max Bid (${MAX_BID_PRICE})` : 'Current Bid'}
-					</span>
-					<CountUp start={previousBidPrice ?? 0} end={currentBidPrice} duration={0.8} />
-				</div>
+				<BidPriceTicker
+					currentBidPrice={currentBidPrice}
+					previousBidPrice={previousBidPrice}
+				/>
 			</div>
 		</div>
 	);

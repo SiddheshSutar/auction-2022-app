@@ -619,6 +619,13 @@ const TeamButtons = () => {
                                 </button>
 
                                 <div className="team-player-list">
+                                    {team.Logo && (
+                                        <div
+                                            className="team-logo-backdrop"
+                                            style={{ backgroundImage: `url("${team.Logo}")` }}
+                                            aria-hidden="true"
+                                        />
+                                    )}
                                     <RenderPlayersAndSlots
                                         team={team}
                                         isLightBg={isLightBg}
