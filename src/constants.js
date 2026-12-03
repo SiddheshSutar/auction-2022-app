@@ -8,13 +8,15 @@ export const CLR_SHIV_SHAMBHU = "#6c00b8";
 export const CLR_RED_WINGS = "#6cb800";
 
 export const MIN_PLAYER_COUNT = 7;
-export const API_BASED_APP = true;
+export const API_BASED_APP = false;
 
 export const MIN_PLAYERS = 7;
-export const MAX_AMOUNT = 1000;
-export const BASE_AMOUNT = 40;
-export const DEFAULT_BID_PRICE = 40;
+export const MAX_AMOUNT = 2000;
+export const BASE_AMOUNT = 200;
+export const DEFAULT_BID_PRICE = 200;
+export const MAX_BID_PRICE = 800;
 export const GAME_CHANGER_BASE_PRICE = 250;
 export const CAPTAIN_BASE_PRICE = 200;
-export const OWNER_BASE_PRICE = 100;
+export const OWNER_BASE_PRICE = 200;
 export const BASE_URL = "http://localhost:8000/";
+export const BACKUP_SERVER_URL = "http://localhost:5000/";

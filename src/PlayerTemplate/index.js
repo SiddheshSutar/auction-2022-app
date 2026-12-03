@@ -10,13 +10,45 @@ import {
 	setLocalStorage,
 	setfetcherFlag,
 	clearStatusMessage,
+	resetAuction,
 } from '../redux/storeSlice';
+import teams_list from '../externalLists/ListOfTeams';
+import players_list from '../externalLists/ListOfPlayersLatest';
+import { cloneDeep } from 'lodash';
 import MoreOption from './MoreOption';
 import PlayerSearchAutocomplete from './PlayerSearchAutocomplete';
 import ReactPlayer from 'react-player';
 import CountUp from 'react-countup';
-import { API_BASED_APP, getEntityId, isPlayerSold } from '../helpers';
+import { API_BASED_APP, MAX_BID_PRICE, getEntityId, isPlayerSold } from '../helpers';
 import { getPendingPlayers, updatePlayerList } from '../services';
+
+const ConfirmResetModal = ({ show, handleYes, handleNo, setShowModal }) => {
+	return (
+		<Modal className="text-center" show={show} onHide={() => setShowModal(false)} centered>
+			<Modal.Header className="justify-content-center">
+				<Modal.Title className="fs-2">Reset Auction?</Modal.Title>
+			</Modal.Header>
+
+			<Modal.Body>
+				<p className="fs-5 mb-2 text-light">
+					Clear all sold players, team budgets, and saved browser data?
+				</p>
+				<p className="small text-warning mb-0">
+					This resets the auction back to the initial local team and player lists.
+				</p>
+			</Modal.Body>
+
+			<Modal.Footer className="justify-content-center">
+				<Button variant="danger" onClick={handleYes}>
+					Yes, Reset
+				</Button>
+				<Button variant="secondary" onClick={handleNo}>
+					Cancel
+				</Button>
+			</Modal.Footer>
+		</Modal>
+	);
+};
 
 const ConfirmfetchHistoryModal = ({ show, handleYes, handleNo, setShowModal }) => {
 	return (
@@ -118,7 +150,9 @@ const PlayerPhotoCard = ({ currentPlayer, currentBidPrice, previousBidPrice }) =
 			}`}
 		>
 			<div className="current-bid-price">
-				<span className="bid-ticker-label">Current Bid</span>
+				<span className="bid-ticker-label">
+					{currentBidPrice >= MAX_BID_PRICE ? `Max Bid (${MAX_BID_PRICE})` : 'Current Bid'}
+				</span>
 				<CountUp start={previousBidPrice ?? 0} end={currentBidPrice} duration={0.8} />
 			</div>
 			<div
@@ -227,7 +261,9 @@ const VideoUpperRow = ({
 					onVideoError={() => setVideoFailed(true)}
 				/>
 				<div className="current-bid-price">
-					<span className="bid-ticker-label">Current Bid</span>
+					<span className="bid-ticker-label">
+						{currentBidPrice >= MAX_BID_PRICE ? `Max Bid (${MAX_BID_PRICE})` : 'Current Bid'}
+					</span>
 					<CountUp start={previousBidPrice ?? 0} end={currentBidPrice} duration={0.8} />
 				</div>
 			</div>
@@ -279,6 +315,7 @@ const PlayerCard = () => {
 	} = useSelector((state) => state.store);
 
 	const [showModal, setShowModal] = useState(false);
+	const [showResetModal, setShowResetModal] = useState(false);
 	const [showNextFetchModal, setShowNextFetchModal] = useState(false);
 	const [isProcessing, setIsProcessing] = useState(false);
 
@@ -356,6 +393,17 @@ const PlayerCard = () => {
 		dispatch(getLocalStorage());
 	};
 
+	const handleResetAuction = () => {
+		dispatch(
+			resetAuction({
+				teams: cloneDeep(teams_list),
+				players: cloneDeep(players_list),
+				isApiMode,
+			})
+		);
+		setShowResetModal(false);
+	};
+
 	const masterList =
 		Array.isArray(allPlayers) && allPlayers.length > 0 ? allPlayers : initialPlayerList;
 	const unsoldCount = masterList.filter(
@@ -414,8 +462,21 @@ const PlayerCard = () => {
 					<span className="live-dot" />
 					<span>Premier Auction</span>
 				</div>
-				<div className="studio-round-pill">
-					Round {roundNumber} &bull; {soldPlayers.length}/{masterList.length} Sold
+				<div className="studio-header-right">
+					<div className="studio-round-pill">
+						Round {roundNumber} &bull; {soldPlayers.length}/{masterList.length} Sold
+					</div>
+					{!API_BASED_APP && (
+						<button
+							type="button"
+							className="studio-reset-btn"
+							title="Reset auction & clear saved browser data"
+							aria-label="Reset Auction"
+							onClick={() => setShowResetModal(true)}
+						>
+							Reset
+						</button>
+					)}
 				</div>
 			</div>
 
@@ -546,48 +607,56 @@ const PlayerCard = () => {
 							<div className="bid-controls-buttons">
 								<Button
 									className="bid-btn bid-btn-dec"
+									disabled={currentBidPrice <= 0}
 									onClick={() => dispatch(setCurrentBidPrice(currentBidPrice - 50))}
 								>
 									-50
 								</Button>
 								<Button
 									className="bid-btn bid-btn-dec"
+									disabled={currentBidPrice <= 0}
 									onClick={() => dispatch(setCurrentBidPrice(currentBidPrice - 10))}
 								>
 									-10
 								</Button>
 								<Button
 									className="bid-btn bid-btn-dec"
+									disabled={currentBidPrice <= 0}
 									onClick={() => dispatch(setCurrentBidPrice(currentBidPrice - 5))}
 								>
 									-5
 								</Button>
 								<Button
 									className="bid-btn bid-btn-step"
+									disabled={currentBidPrice <= 0}
 									onClick={() => dispatch(setCurrentBidPrice(currentBidPrice - 1))}
 								>
 									-
 								</Button>
 								<Button
 									className="bid-btn bid-btn-step"
+									disabled={currentBidPrice >= MAX_BID_PRICE}
 									onClick={() => dispatch(setCurrentBidPrice(currentBidPrice + 1))}
 								>
 									+
 								</Button>
 								<Button
 									className="bid-btn bid-btn-inc"
+									disabled={currentBidPrice >= MAX_BID_PRICE}
 									onClick={() => dispatch(setCurrentBidPrice(currentBidPrice + 5))}
 								>
 									+5
 								</Button>
 								<Button
 									className="bid-btn bid-btn-inc"
+									disabled={currentBidPrice >= MAX_BID_PRICE}
 									onClick={() => dispatch(setCurrentBidPrice(currentBidPrice + 10))}
 								>
 									+10
 								</Button>
 								<Button
 									className="bid-btn bid-btn-inc"
+									disabled={currentBidPrice >= MAX_BID_PRICE}
 									onClick={() => dispatch(setCurrentBidPrice(currentBidPrice + 50))}
 								>
 									+50
@@ -601,6 +670,14 @@ const PlayerCard = () => {
 			)}
 
 			<Row className="mt-2">
+				{showResetModal && (
+					<ConfirmResetModal
+						show={showResetModal}
+						handleYes={handleResetAuction}
+						handleNo={() => setShowResetModal(false)}
+						setShowModal={setShowResetModal}
+					/>
+				)}
 				{showModal && (
 					<ConfirmfetchHistoryModal
 						show={showModal}

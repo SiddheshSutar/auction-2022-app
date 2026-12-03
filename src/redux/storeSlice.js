@@ -1,6 +1,8 @@
 import { createSlice } from "@reduxjs/toolkit";
 import {
+    API_BASED_APP,
     DEFAULT_BID_PRICE,
+    MAX_BID_PRICE,
     getEntityId,
     getTeamEligibilityError,
     isPlayerSold,
@@ -9,7 +11,59 @@ import {
     parseStringifyArray,
 } from "../helpers";
 
-const LOCAL_STORAGE_KEY = "auctionstate";
+export const LOCAL_STORAGE_KEY = "auctionstate";
+
+export const isValidAuctionSnapshot = (parsed) =>
+    Boolean(parsed) &&
+    typeof parsed === "object" &&
+    Array.isArray(parsed.initialTeamList) &&
+    parsed.initialTeamList.length > 0 &&
+    Array.isArray(parsed.initialPlayerList) &&
+    parsed.initialPlayerList.length > 0;
+
+export const hasValidLocalStorageSnapshot = () => {
+    try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (!raw) return false;
+        return isValidAuctionSnapshot(JSON.parse(raw));
+    } catch {
+        return false;
+    }
+};
+
+export const buildLocalStorageSnapshot = (state) =>
+    parseStringifyArray({
+        currentPlayer: state.currentPlayer,
+        initialTeamList: state.initialTeamList,
+        initialPlayerList: state.initialPlayerList,
+        allPlayers: state.allPlayers,
+        currentBidPrice: state.currentBidPrice,
+        previousBidPrice: state.previousBidPrice,
+        playerIndexFromJson: state.playerIndexFromJson,
+        shouldStartForPending: state.shouldStartForPending,
+        roundCompleted: state.roundCompleted,
+        isPendingRound: state.isPendingRound,
+        roundNumber: state.roundNumber,
+        lastPlayerBought: state.lastPlayerBought,
+        soldPlayers: state.soldPlayers,
+        playersGenerated: state.playersGenerated,
+        pendingPlayers: state.pendingPlayers,
+        disableNext: state.disableNext,
+        storedMatches: state.storedMatches,
+    });
+
+export const saveAuctionSnapshot = (state) => {
+    if (
+        !state ||
+        (state.initialTeamList.length === 0 &&
+            state.initialPlayerList.length === 0 &&
+            state.allPlayers.length === 0)
+    ) {
+        return;
+    }
+    const snapshot = buildLocalStorageSnapshot(state);
+    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(snapshot));
+};
 
 export const initialState = {
     currentPlayer: null,
@@ -315,7 +369,7 @@ export const storeSlice = createSlice({
             const numericValue = Number(action.payload);
             if (!Number.isFinite(numericValue)) return;
 
-            const clamped = Math.max(0, Math.round(numericValue));
+            const clamped = Math.min(MAX_BID_PRICE, Math.max(0, Math.round(numericValue)));
             if (clamped !== state.currentBidPrice) {
                 state.previousBidPrice = state.currentBidPrice;
                 state.currentBidPrice = clamped;
@@ -695,34 +749,11 @@ export const storeSlice = createSlice({
             state.statusMessage = null;
         },
         setLocalStorage: (state) => {
+            if (API_BASED_APP || state.isApiMode) {
+                return;
+            }
             try {
-                if (
-                    state.initialTeamList.length === 0 &&
-                    state.initialPlayerList.length === 0 &&
-                    state.allPlayers.length === 0
-                ) {
-                    return;
-                }
-                const snapshot = parseStringifyArray({
-                    currentPlayer: state.currentPlayer,
-                    initialTeamList: state.initialTeamList,
-                    initialPlayerList: state.initialPlayerList,
-                    allPlayers: state.allPlayers,
-                    currentBidPrice: state.currentBidPrice,
-                    previousBidPrice: state.previousBidPrice,
-                    playerIndexFromJson: state.playerIndexFromJson,
-                    shouldStartForPending: state.shouldStartForPending,
-                    roundCompleted: state.roundCompleted,
-                    isPendingRound: state.isPendingRound,
-                    roundNumber: state.roundNumber,
-                    lastPlayerBought: state.lastPlayerBought,
-                    soldPlayers: state.soldPlayers,
-                    playersGenerated: state.playersGenerated,
-                    pendingPlayers: state.pendingPlayers,
-                    disableNext: state.disableNext,
-                    storedMatches: state.storedMatches,
-                });
-                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(snapshot));
+                saveAuctionSnapshot(state);
             } catch (e) {
                 console.error("Error in setLocalStorage:", e);
                 state.statusMessage = {
@@ -731,14 +762,17 @@ export const storeSlice = createSlice({
                 };
             }
         },
-        getLocalStorage: (state) => {
+        getLocalStorage: (state, action) => {
+            const silent = Boolean(action?.payload?.silent);
             try {
                 const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
                 if (!raw) {
-                    state.statusMessage = {
-                        type: "warning",
-                        text: "No saved auction history found in local storage.",
-                    };
+                    if (!silent) {
+                        state.statusMessage = {
+                            type: "warning",
+                            text: "No saved auction history found in local storage.",
+                        };
+                    }
                     state.doneFetchingFromLocal = true;
                     return;
                 }
@@ -759,10 +793,10 @@ export const storeSlice = createSlice({
                     Array.isArray(newState.allPlayers) && newState.allPlayers.length > 0
                         ? normalizePlayers(newState.allPlayers)
                         : restoredPlayers;
-                const restoredSoldPlayers =
-                    Array.isArray(newState.soldPlayers) && newState.soldPlayers.length > 0
-                        ? normalizePlayers(newState.soldPlayers)
-                        : rebuildSoldPlayers(restoredAllPlayers, restoredTeams);
+                const restoredSoldPlayers = rebuildSoldPlayers(
+                    restoredAllPlayers,
+                    restoredTeams
+                );
                 const restoredPending = dedupeById(
                     normalizePlayers(newState.pendingPlayers || []).filter(
                         (p) => !isPlayerSold(p, restoredSoldPlayers, restoredTeams)
@@ -781,12 +815,12 @@ export const storeSlice = createSlice({
                 state.currentBidPrice =
                     Number.isFinite(Number(newState.currentBidPrice)) &&
                     Number(newState.currentBidPrice) >= 0
-                        ? Number(newState.currentBidPrice)
+                        ? Math.min(MAX_BID_PRICE, Number(newState.currentBidPrice))
                         : DEFAULT_BID_PRICE;
                 state.previousBidPrice =
                     Number.isFinite(Number(newState.previousBidPrice)) &&
                     Number(newState.previousBidPrice) >= 0
-                        ? Number(newState.previousBidPrice)
+                        ? Math.min(MAX_BID_PRICE, Number(newState.previousBidPrice))
                         : 0;
                 state.playerIndexFromJson =
                     Number.isInteger(newState.playerIndexFromJson) &&
@@ -811,12 +845,24 @@ export const storeSlice = createSlice({
                 state.storedMatches = Array.isArray(newState.storedMatches)
                     ? newState.storedMatches
                     : [];
+                state.isApiMode = false;
                 state.isInitialized = true;
                 state.doneFetchingFromLocal = true;
-                state.statusMessage = {
-                    type: "success",
-                    text: "Restored auction state from local history.",
-                };
+                if (!silent) {
+                    state.statusMessage = {
+                        type: "success",
+                        text: "Restored auction state from local history.",
+                    };
+                } else if (
+                    restoredSoldPlayers.length > 0 ||
+                    restoredPending.length > 0 ||
+                    state.currentPlayer
+                ) {
+                    state.statusMessage = {
+                        type: "info",
+                        text: `Resumed saved auction (${restoredSoldPlayers.length} sold, ${restoredPending.length} pending).`,
+                    };
+                }
             } catch (e) {
                 console.error("Error in getLocalStorage:", e);
                 state.statusMessage = {
@@ -825,6 +871,123 @@ export const storeSlice = createSlice({
                 };
                 state.doneFetchingFromLocal = true;
             }
+        },
+        restoreFromSnapshot: (state, action) => {
+            const { snapshot, source = "local backup file", silent = false } = action.payload || {};
+            if (!isValidAuctionSnapshot(snapshot)) {
+                return;
+            }
+
+            const restoredTeams = normalizeTeams(snapshot.initialTeamList || []);
+            const restoredPlayers = normalizePlayers(snapshot.initialPlayerList || []);
+            const restoredAllPlayers =
+                Array.isArray(snapshot.allPlayers) && snapshot.allPlayers.length > 0
+                    ? normalizePlayers(snapshot.allPlayers)
+                    : restoredPlayers;
+            const restoredSoldPlayers = rebuildSoldPlayers(
+                restoredAllPlayers,
+                restoredTeams
+            );
+            const restoredPending = dedupeById(
+                normalizePlayers(snapshot.pendingPlayers || []).filter(
+                    (p) => !isPlayerSold(p, restoredSoldPlayers, restoredTeams)
+                )
+            );
+
+            state.initialTeamList = restoredTeams;
+            state.initialPlayerList = restoredPlayers;
+            state.allPlayers = restoredAllPlayers;
+            state.soldPlayers = restoredSoldPlayers;
+            state.pendingPlayers = restoredPending;
+            state.playersGenerated = normalizePlayers(snapshot.playersGenerated || []);
+            state.currentPlayer = snapshot.currentPlayer
+                ? normalizePlayers([snapshot.currentPlayer])[0] || null
+                : null;
+            state.currentBidPrice =
+                Number.isFinite(Number(snapshot.currentBidPrice)) &&
+                Number(snapshot.currentBidPrice) >= 0
+                    ? Math.min(MAX_BID_PRICE, Number(snapshot.currentBidPrice))
+                    : DEFAULT_BID_PRICE;
+            state.previousBidPrice =
+                Number.isFinite(Number(snapshot.previousBidPrice)) &&
+                Number(snapshot.previousBidPrice) >= 0
+                    ? Math.min(MAX_BID_PRICE, Number(snapshot.previousBidPrice))
+                    : 0;
+            state.playerIndexFromJson =
+                Number.isInteger(snapshot.playerIndexFromJson) &&
+                snapshot.playerIndexFromJson >= -1
+                    ? snapshot.playerIndexFromJson
+                    : -1;
+            state.isPendingRound = Boolean(snapshot.isPendingRound);
+            state.roundNumber = Number(snapshot.roundNumber) || 1;
+            state.lastPlayerBought = snapshot.lastPlayerBought || null;
+            state.roundCompleted =
+                typeof snapshot.roundCompleted === "boolean"
+                    ? snapshot.roundCompleted
+                    : !hasRemainingCandidatesInRound(state);
+            state.disableNext =
+                typeof snapshot.disableNext === "boolean"
+                    ? snapshot.disableNext
+                    : state.roundCompleted;
+            state.shouldStartForPending =
+                typeof snapshot.shouldStartForPending === "boolean"
+                    ? snapshot.shouldStartForPending
+                    : restoredPending.length > 0;
+            state.storedMatches = Array.isArray(snapshot.storedMatches)
+                ? snapshot.storedMatches
+                : [];
+            state.isApiMode = false;
+            state.isInitialized = true;
+            state.doneFetchingFromLocal = true;
+
+            try {
+                saveAuctionSnapshot(state);
+            } catch (e) {
+                console.error("Failed to re-sync localStorage after fallback restore:", e);
+            }
+
+            if (!silent) {
+                state.statusMessage = {
+                    type: "info",
+                    text: `Restored auction from ${source} (${restoredSoldPlayers.length} sold, ${restoredPending.length} pending).`,
+                };
+            }
+        },
+        resetAuction: (state, action) => {
+            if (!API_BASED_APP) {
+                try {
+                    localStorage.removeItem(LOCAL_STORAGE_KEY);
+                } catch (e) {
+                    console.error("Error clearing localStorage on reset:", e);
+                }
+            }
+            const { teams = [], players = [], isApiMode = false } = action.payload || {};
+            const normalizedTeams = normalizeTeams(teams);
+            const normalizedPlayers = normalizePlayers(players);
+
+            state.initialTeamList = normalizedTeams;
+            state.initialPlayerList = normalizedPlayers;
+            state.allPlayers = normalizedPlayers;
+            state.soldPlayers = [];
+            state.pendingPlayers = [];
+            state.playersGenerated = [];
+            state.currentPlayer = null;
+            state.lastPlayerBought = null;
+            state.currentBidPrice = DEFAULT_BID_PRICE;
+            state.previousBidPrice = DEFAULT_BID_PRICE;
+            state.playerIndexFromJson = -1;
+            state.roundNumber = 1;
+            state.isPendingRound = false;
+            state.roundCompleted = normalizedPlayers.length === 0;
+            state.disableNext = normalizedPlayers.length === 0;
+            state.shouldStartForPending = false;
+            state.storedMatches = [];
+            state.isApiMode = Boolean(isApiMode);
+            state.isInitialized = true;
+            state.statusMessage = {
+                type: "info",
+                text: "Auction reset to initial team and player lists.",
+            };
         },
         setfetcherFlag: (state, action) => {
             state.doneFetchingFromLocal = Boolean(action.payload);
@@ -850,6 +1013,8 @@ export const {
     handleDirectPlayerAdd,
     deletePlayer,
     storeMatches,
+    restoreFromSnapshot,
+    resetAuction,
 } = storeSlice.actions;
 
 export default storeSlice.reducer;

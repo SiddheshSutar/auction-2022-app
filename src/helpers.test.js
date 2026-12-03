@@ -4,6 +4,7 @@ import {
     CAPTAIN_BASE_PRICE,
     GAME_CHANGER_BASE_PRICE,
     MAX_AMOUNT,
+    MAX_BID_PRICE,
     OWNER_BASE_PRICE,
     calculatePredictedSpend,
     checkFemaleOrSenior,
@@ -78,11 +79,11 @@ describe("helpers", () => {
             Name: "Team 1",
             Players: [],
             Amount_Used: 0,
-            Amount_Assigned: 1000,
+            Amount_Assigned: MAX_AMOUNT,
             Is_Owner_Playing: false,
         };
 
-        // Buying a Captain at 200: 200 (this Captain) + 250 (GC) + 5*40 (5 remaining regular slots) = 650
+        // Buying a Captain at 200: 200 (this Captain) + GC + 5*BASE_AMOUNT
         const captainPred = calculatePredictedSpend({
             team: freshTeam,
             currentPlayer: { _id: "c1", Name: "Cap", Captain: true },
@@ -91,9 +92,11 @@ describe("helpers", () => {
         expect(captainPred.predictedAmountSpent).toBe(
             200 + GAME_CHANGER_BASE_PRICE + 5 * BASE_AMOUNT
         );
-        expect(captainPred.cantBuyCurrentPlayer).toBe(false);
+        expect(captainPred.cantBuyCurrentPlayer).toBe(
+            200 + GAME_CHANGER_BASE_PRICE + 5 * BASE_AMOUNT > MAX_AMOUNT
+        );
 
-        // Buying a GameChanger at 250: 250 (this GC) + 200 (Cap) + 5*40 = 650
+        // Buying a GameChanger at 250: 250 (this GC) + Cap + 5*BASE_AMOUNT
         const gcPred = calculatePredictedSpend({
             team: freshTeam,
             currentPlayer: { _id: "g1", Name: "GC", GameChanger: true },
@@ -102,22 +105,27 @@ describe("helpers", () => {
         expect(gcPred.predictedAmountSpent).toBe(
             250 + CAPTAIN_BASE_PRICE + 5 * BASE_AMOUNT
         );
-        expect(gcPred.cantBuyCurrentPlayer).toBe(false);
+        expect(gcPred.cantBuyCurrentPlayer).toBe(
+            250 + CAPTAIN_BASE_PRICE + 5 * BASE_AMOUNT > MAX_AMOUNT
+        );
 
-        // Buying a regular player at 400 with owner playing: 400 + 250(GC) + 200(Cap) + 100(Owner) + 3*40 = 1070 > 1000
+        // Buying a regular player at 800 with owner playing exceeds budget
         const ownerTeam = { ...freshTeam, Is_Owner_Playing: true };
         const overBudgetPred = calculatePredictedSpend({
             team: ownerTeam,
             currentPlayer: { _id: "r1", Name: "Reg" },
-            currentBidPrice: 400,
+            currentBidPrice: 800,
         });
         expect(overBudgetPred.predictedAmountSpent).toBe(
-            400 + GAME_CHANGER_BASE_PRICE + CAPTAIN_BASE_PRICE + OWNER_BASE_PRICE + 3 * BASE_AMOUNT
+            800 + GAME_CHANGER_BASE_PRICE + CAPTAIN_BASE_PRICE + OWNER_BASE_PRICE + 3 * BASE_AMOUNT
         );
-        expect(overBudgetPred.cantBuyCurrentPlayer).toBe(true);
+        expect(overBudgetPred.cantBuyCurrentPlayer).toBe(
+            800 + GAME_CHANGER_BASE_PRICE + CAPTAIN_BASE_PRICE + OWNER_BASE_PRICE + 3 * BASE_AMOUNT >
+                MAX_AMOUNT
+        );
     });
 
-    test("getTeamEligibilityError validates balance and composition rules", () => {
+    test("getTeamEligibilityError validates max bid price, balance, and composition rules", () => {
         const team = {
             _id: "t1",
             Name: "Shashi Amin",
@@ -125,6 +133,15 @@ describe("helpers", () => {
             Amount_Assigned: 1000,
             Players: [{ _id: "c1", Name: "Cap 1", Captain: true }],
         };
+
+        expect(
+            getTeamEligibilityError({
+                team: { ...team, Amount_Used: 0, Amount_Assigned: 2000 },
+                player: { _id: "p2", Name: "Regular" },
+                bidPrice: MAX_BID_PRICE + 1,
+                allTeams: [team],
+            })
+        ).toMatch(/cannot exceed the maximum limit of 800/i);
 
         expect(
             getTeamEligibilityError({

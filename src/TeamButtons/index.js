@@ -5,11 +5,15 @@ import { useDispatch, useSelector } from "react-redux";
 import {
     assignteamToPlayer,
     deletePlayer,
+    hasValidLocalStorageSnapshot,
+    isValidAuctionSnapshot,
+    restoreFromSnapshot,
     setLocalStorage,
     storeMatches,
     syncFromApi,
 } from "../redux/storeSlice";
 import {
+    API_BASED_APP,
     MAX_AMOUNT,
     MIN_PLAYER_COUNT,
     calculatePredictedSpend,
@@ -21,6 +25,7 @@ import {
 import parse from "html-react-parser";
 import players2 from "../externalLists/ListOfPlayersLatest";
 import {
+    getLocalBackupFile,
     getPlayers,
     getTeams,
     updatePlayerList,
@@ -306,7 +311,7 @@ const TeamButtons = () => {
             );
             dispatch(setLocalStorage());
 
-            if (isApiMode && boughtTeamId && boughtPlayerId) {
+            if (API_BASED_APP && isApiMode && boughtTeamId && boughtPlayerId) {
                 await updateTeamList({
                     data: [
                         {
@@ -363,10 +368,25 @@ const TeamButtons = () => {
         );
 
         try {
+            // In local mode, if localStorage was cleared before adding a player back,
+            // recover from the 2nd-level local JSON backup file first
+            if (!API_BASED_APP && !hasValidLocalStorageSnapshot()) {
+                const backupResp = await getLocalBackupFile();
+                if (backupResp?.success && isValidAuctionSnapshot(backupResp.data)) {
+                    dispatch(
+                        restoreFromSnapshot({
+                            snapshot: backupResp.data,
+                            source: "local JSON backup file",
+                            silent: true,
+                        })
+                    );
+                }
+            }
+
             dispatch(deletePlayer({ player, team }));
             dispatch(setLocalStorage());
 
-            if (teamId && playerId && isApiMode) {
+            if (API_BASED_APP && teamId && playerId && isApiMode) {
                 await updateTeamList({
                     data: [
                         {

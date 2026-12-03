@@ -4,6 +4,7 @@ import {
     CAPTAIN_BASE_PRICE,
     GAME_CHANGER_BASE_PRICE,
     MAX_AMOUNT,
+    MAX_BID_PRICE,
     MIN_PLAYERS,
     OWNER_BASE_PRICE,
 } from "./constants";
@@ -253,6 +254,10 @@ export const getTeamEligibilityError = ({
     const price = Number(bidPrice);
     if (!Number.isFinite(price) || price <= 0) {
         return "Bid price must be greater than 0.";
+    }
+
+    if (price > MAX_BID_PRICE) {
+        return `Bid price cannot exceed the maximum limit of ${MAX_BID_PRICE}.`;
     }
 
     if (Number(player.SoldFor) > 0 || checkIfBought(player, allTeams)) {

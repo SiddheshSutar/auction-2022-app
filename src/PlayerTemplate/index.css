@@ -39,6 +39,12 @@
   animation: liveDotPulse 2s infinite;
 }
 
+.studio-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .studio-round-pill {
   font-size: 0.72rem;
   font-weight: 700;
@@ -50,6 +56,26 @@
   border: 1px solid rgba(245, 180, 35, 0.38);
   color: #fbbf24;
   font-variant-numeric: tabular-nums;
+}
+
+.studio-reset-btn {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(244, 63, 94, 0.14);
+  border: 1px solid rgba(244, 63, 94, 0.38);
+  color: #fda4af;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.studio-reset-btn:hover {
+  background: rgba(244, 63, 94, 0.3);
+  border-color: #fb7185;
+  color: #ffffff;
 }
 
 /* Stage Container */

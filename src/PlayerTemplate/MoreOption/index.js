@@ -6,6 +6,7 @@ import {
     API_BASED_APP,
     DEFAULT_BID_PRICE,
     MAX_AMOUNT,
+    MAX_BID_PRICE,
     checkIfBought,
     getEntityId,
 } from '../../helpers';
@@ -50,9 +51,11 @@ const AssignDirectModal = ({ show, setShowModal }) => {
     const selectedTeamAmountUsed = Number(selectedTeamObj?.Amount_Used) || 0;
     const selectedTeamMaxBudget = Number(selectedTeamObj?.Amount_Assigned) || MAX_AMOUNT;
     const availableBalance = selectedTeamMaxBudget - selectedTeamAmountUsed;
+    const maxAllowedPrice = Math.min(availableBalance, MAX_BID_PRICE);
     const numericSoldFor = Number(soldFor);
     const isPriceValid = Number.isFinite(numericSoldFor) && numericSoldFor > 0;
-    const canBuyPlayer = isPriceValid && numericSoldFor <= availableBalance;
+    const exceedsMaxBid = isPriceValid && numericSoldFor > MAX_BID_PRICE;
+    const canBuyPlayer = isPriceValid && numericSoldFor <= maxAllowedPrice;
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -210,7 +213,7 @@ const AssignDirectModal = ({ show, setShowModal }) => {
                                 className={styles.priceInput}
                                 type="number"
                                 min="1"
-                                max={availableBalance}
+                                max={maxAllowedPrice}
                                 name="sold-for"
                                 value={soldFor}
                                 onChange={(e) => setSoldFor(e.target.value)}
@@ -222,6 +225,8 @@ const AssignDirectModal = ({ show, setShowModal }) => {
                         <div className={`${styles['red']} mb-3`} style={{ fontSize: '0.9em' }}>
                             {!isPriceValid
                                 ? 'Enter a valid amount greater than 0.'
+                                : exceedsMaxBid
+                                ? `Exceeds maximum bid price (${MAX_BID_PRICE}).`
                                 : `Exceeds available balance (${availableBalance}).`}
                         </div>
                     )}

@@ -1,8 +1,15 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Modal } from "react-bootstrap";
 import { useDispatch, useSelector } from "react-redux";
-import { getEntityId, isPlayerSold } from "../../helpers";
-import { selectPlayerForAuction, setLocalStorage } from "../../redux/storeSlice";
+import { API_BASED_APP, getEntityId, isPlayerSold } from "../../helpers";
+import {
+    hasValidLocalStorageSnapshot,
+    isValidAuctionSnapshot,
+    restoreFromSnapshot,
+    selectPlayerForAuction,
+    setLocalStorage,
+} from "../../redux/storeSlice";
+import { getLocalBackupFile } from "../../services";
 import styles from "./index.module.css";
 
 const FILTER_OPTIONS = [
@@ -196,10 +203,35 @@ const PlayerSearchAutocomplete = () => {
         setHighlightedIndex(firstUnsoldIdx);
     }, [query, effectiveFilterKey, filteredItems]);
 
+    // If localStorage was cleared mid-session in local mode, check 2nd-level backup when opening search
+    useEffect(() => {
+        if (!isOpen || API_BASED_APP || hasValidLocalStorageSnapshot()) return;
+        let cancelled = false;
+        getLocalBackupFile().then((backupResp) => {
+            if (
+                !cancelled &&
+                backupResp?.success &&
+                isValidAuctionSnapshot(backupResp.data)
+            ) {
+                dispatch(
+                    restoreFromSnapshot({
+                        snapshot: backupResp.data,
+                        source: "local JSON backup file",
+                        silent: true,
+                    })
+                );
+            }
+        });
+        return () => {
+            cancelled = true;
+        };
+    }, [isOpen, dispatch]);
+
     const handleSelectPlayer = (item) => {
         if (!item || item.isSold) return;
         const playerId = getEntityId(item.player);
         if (!playerId) return;
+
         dispatch(selectPlayerForAuction(playerId));
         dispatch(setLocalStorage());
         setQuery("");

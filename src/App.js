@@ -7,10 +7,10 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import ErrorBoundary from "./ErrBoundary";
 import ApiCalls from "./ApiCalls";
 
-function App() {
+function App({ customStore = store }) {
     return (
         <ErrorBoundary>
-            <Provider store={store}>
+            <Provider store={customStore}>
                 <div className="App">
                     <ApiCalls />
                     <div className="page-c">

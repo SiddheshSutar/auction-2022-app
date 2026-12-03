@@ -1,3 +1,4 @@
+import { DEFAULT_BID_PRICE, MAX_BID_PRICE } from "../constants";
 import reducer, {
     assignteamToPlayer,
     deletePlayer,
@@ -68,7 +69,7 @@ describe("storeSlice auction state machine", () => {
         expect(state.soldPlayers).toHaveLength(1);
         expect(state.pendingPlayers).toHaveLength(0);
         expect(state.currentPlayer).toBeNull();
-        expect(state.currentBidPrice).toBe(40);
+        expect(state.currentBidPrice).toBe(DEFAULT_BID_PRICE);
 
         // Trying to select already-sold Player Two again is blocked
         state = reducer(state, selectPlayerForAuction("1"));
@@ -272,5 +273,30 @@ describe("storeSlice auction state machine", () => {
         state = reducer(state, syncFromApi({ players: samplePlayers }));
         expect(state.initialPlayerList).toHaveLength(1);
         expect(state.allPlayers).toHaveLength(3);
+    });
+
+    test("clamps currentBidPrice to MAX_BID_PRICE (800) and rejects direct add above max bid", () => {
+        let state = reducer(
+            initialState,
+            initializeAuctionData({
+                teams: [{ ...sampleTeams[0], Amount_Assigned: 2000 }],
+                players: samplePlayers,
+            })
+        );
+
+        state = reducer(state, setCurrentBidPrice(950));
+        expect(state.currentBidPrice).toBe(MAX_BID_PRICE);
+        expect(state.currentBidPrice).toBe(800);
+
+        state = reducer(
+            state,
+            handleDirectPlayerAdd({
+                selectedTeamId: "0",
+                selectedPlayerId: "0",
+                soldFor: 850,
+            })
+        );
+        expect(state.soldPlayers).toHaveLength(0);
+        expect(state.statusMessage.type).toBe("danger");
     });
 });
