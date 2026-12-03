@@ -203,6 +203,14 @@ const players2 = [
     },
     {
         "id": 23,
+        "Timestamp": "2024/01/21 8:56:34 pm GMT+5:30",
+        "Name": "Rakesh Raorane",
+        "Age": 18,
+        "Photo": "./Photo/Rakesh.jpg",
+        "Video": "./Cards/Rakesh Raorane.mp4"
+    },
+    {
+        "id": 24,
         "Timestamp": "2024/01/21 9:24:26 pm GMT+5:30",
         "Name": "Shreshth Yadav",
         "Age": "",
@@ -210,20 +218,12 @@ const players2 = [
         "Video": "./Cards/Shreshth Yadav.mp4"
     },
     {
-        "id": 24,
+        "id": 25,
         "Timestamp": "2024/01/21 9:24:26 pm GMT+5:30",
         "Name": "Saish Rahate",
         "Age": "",
         "Photo": "./Photo/Saish.jpg",
         "Video": "./Cards/Saish Rahate.mp4"
-    },
-    {
-        "id": 25,
-        "Timestamp": "2024/01/21 9:24:26 pm GMT+5:30",
-        "Name": "Manali Mhapralkar",
-        "Age": "",
-        "Photo": "./Photo/Manali.jpeg",
-        "Video": "./Cards/Manali Mhapralkar.mp4"
     },
     {
         "id": 26,
@@ -311,12 +311,12 @@ const players2 = [
     },
     {
         "id": 36,
-        "Timestamp": "2024/01/24 4:33:31 pm GMT+5:30",
-        "Name": "Mugdha Mhapralkar",
+        "Timestamp": "2024/01/21 9:24:26 pm GMT+5:30",
+        "Name": "Manali Mhapralkar",
         "Gender": "F",
         "Age": "",
-        "Photo": "./Photo/Mugdha.jpg",
-        "Video": "./Cards/Mugdha Mhapralkar.mp4"
+        "Photo": "./Photo/Manali.jpeg",
+        "Video": "./Cards/Manali Mhapralkar.mp4"
     },
     {
         "id": 37,
