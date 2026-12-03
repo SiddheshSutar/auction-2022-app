@@ -87,7 +87,7 @@ const players2 = [
         "Name": "Amit Mestry",
         "Age": 25,
         "GameChanger": true,
-        "Photo": "./Photo/Amit.jpg",
+        "Photo": "./Photo/Amit.jpeg",
         "Video": "./Cards/Amit Mestry.mp4"
     },
     {
@@ -222,7 +222,7 @@ const players2 = [
         "Timestamp": "2024/01/21 9:24:26 pm GMT+5:30",
         "Name": "Manali Mhapralkar",
         "Age": "",
-        "Photo": "./Photo/Manali.jpg",
+        "Photo": "./Photo/Manali.jpeg",
         "Video": "./Cards/Manali Mhapralkar.mp4"
     },
     {
@@ -324,7 +324,7 @@ const players2 = [
         "Name": "Ashwini Kudalkar",
         "Gender": "F",
         "Age": "",
-        "Photo": "./Photo/Ashwini.jpg",
+        "Photo": "./Photo/Ashwini.jpeg",
         "Video": "./Cards/Ashwini Kudalkar.mp4"
     },
     {
@@ -333,7 +333,7 @@ const players2 = [
         "Name": "Minal Patil",
         "Gender": "F",
         "Age": "",
-        "Photo": "./Photo/Minal.jpg",
+        "Photo": "./Photo/Minal.jpeg",
         "Video": "./Cards/Minal.mp4"
     },
     {
@@ -352,7 +352,7 @@ const players2 = [
         "Name": "Himani Parmar",
         "Gender": "F",
         "Age": "",
-        "Photo": "./Photo/Himani.jpg",
+        "Photo": "./Photo/Himani.jpeg",
         "Video": "./Cards/Himani.mp4"
     },
     {
@@ -361,7 +361,7 @@ const players2 = [
         "Name": "Pooja Mestry",
         "Gender": "F",
         "Age": "",
-        "Photo": "./Photo/Pooja.jpg",
+        "Photo": "./Photo/Pooja.jpeg",
         "Video": "./Cards/Pooja.mp4"
     },
 
