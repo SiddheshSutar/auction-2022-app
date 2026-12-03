@@ -4,7 +4,7 @@
 
 .right-c {
   background: transparent;
-  padding: 0 6px 12px 0;
+  padding: 0 4px 0 0;
   height: 100%;
   overflow-y: auto;
   overflow-x: hidden;
@@ -23,6 +23,35 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
+}
+
+@media (min-width: 1500px) {
+  .team-buttons {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: minmax(0, 1fr);
+    min-height: 100%;
+    gap: 10px;
+  }
+
+  .team-col {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .btn.team-action-button {
+    flex-shrink: 0;
+  }
+
+  .team-player-list {
+    flex: 1;
+    gap: 5px;
+    padding: 7px;
+  }
+
+  .player-entry {
+    flex: 1;
+  }
 }
 
 @media (max-width: 1200px) {
@@ -55,7 +84,7 @@
   width: 100%;
   border: none !important;
   border-radius: 0 !important;
-  padding: 7px 10px 9px !important;
+  padding: 6px 8px 8px !important;
   position: relative;
   overflow: hidden;
   text-align: left;
@@ -109,8 +138,8 @@
 
 .team-name {
   font-weight: 800;
-  font-size: 1.03rem;
-  letter-spacing: 0.15px;
+  font-size: 0.86rem;
+  letter-spacing: 0.1px;
   line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
@@ -118,9 +147,9 @@
 }
 
 .team-squad-count {
-  font-size: 0.82rem;
+  font-size: 0.68rem;
   font-weight: 700;
-  padding: 1px 7px;
+  padding: 1px 5px;
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.22);
   font-variant-numeric: tabular-nums;
@@ -128,10 +157,10 @@
 }
 
 .team-subtitle {
-  font-size: 0.82rem;
+  font-size: 0.68rem;
   font-weight: 600;
   opacity: 0.84;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.35px;
   text-transform: uppercase;
   line-height: 1.15;
   margin-top: 2px;
@@ -148,20 +177,20 @@
 .team-coins-main {
   display: flex;
   align-items: center;
-  gap: 3px;
+  gap: 2px;
   font-weight: 800;
-  font-size: 1.06rem;
+  font-size: 0.88rem;
   line-height: 1.15;
 }
 
 .team-coins-total {
   opacity: 0.78;
   font-weight: 600;
-  font-size: 0.91rem;
+  font-size: 0.74rem;
 }
 
 .team-coins-left {
-  font-size: 0.79rem;
+  font-size: 0.66rem;
   font-weight: 600;
   opacity: 0.84;
   line-height: 1.15;
@@ -227,9 +256,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
-  min-height: 31px;
-  padding: 4px 7px 4px 9px;
+  gap: 5px;
+  min-height: 26px;
+  padding: 3px 6px 3px 7px;
   border-radius: 7px;
   background: linear-gradient(90deg,
       rgba(248, 250, 252, 0.52) 0%,
@@ -237,8 +266,8 @@
       rgba(248, 250, 252, 0.08) 100%);
   border: 1px solid rgba(15, 23, 42, 0.08);
   border-left-width: 3.5px;
-  font-size: 0.94rem;
-  line-height: 1.24;
+  font-size: 0.8rem;
+  line-height: 1.22;
   transition: background-color 0.14s ease, border-color 0.14s ease;
 }
 
@@ -303,7 +332,7 @@
   border: 1px dashed rgba(148, 163, 184, 0.34);
   border-left-width: 1px;
   color: #64748b;
-  font-size: 0.86rem;
+  font-size: 0.72rem;
 }
 
 [data-theme="dark"] .player-entry.empty-row {
@@ -324,14 +353,14 @@
 
 .first-name {
   font-weight: 700;
-  font-size: 0.96rem;
+  font-size: 0.82rem;
   color: var(--text-primary);
   white-space: nowrap;
 }
 
 .last-name {
   font-weight: 400;
-  font-size: 0.9rem;
+  font-size: 0.75rem;
   color: var(--text-secondary);
   white-space: nowrap;
   overflow: hidden;
@@ -370,10 +399,10 @@
 
 .player-coins {
   font-weight: 700;
-  font-size: 0.89rem;
-  padding: 2px 7px;
+  font-size: 0.74rem;
+  padding: 1px 5px;
   border-radius: 6px;
-  min-width: 42px;
+  min-width: 34px;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
@@ -382,13 +411,13 @@
   display: none;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
+  width: 19px;
+  height: 19px;
   border-radius: 50%;
   border: none;
   background: rgba(244, 63, 94, 0.88);
   color: #ffffff;
-  font-size: 0.86rem;
+  font-size: 0.72rem;
   font-weight: 800;
   cursor: pointer;
   line-height: 1;
