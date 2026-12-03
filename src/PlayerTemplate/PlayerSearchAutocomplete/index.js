@@ -369,7 +369,7 @@ const PlayerSearchAutocomplete = () => {
                 dialogClassName={styles.searchModalDialog}
                 contentClassName={styles.searchModalContent}
             >
-                <Modal.Header closeButton closeVariant="white" className={styles.modalHeader}>
+                <Modal.Header closeButton className={styles.modalHeader}>
                     <div className={styles.modalTitleRow}>
                         <Modal.Title className={styles.modalTitle}>
                             Select Player for Auction

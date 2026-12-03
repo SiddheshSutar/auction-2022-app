@@ -51,8 +51,8 @@ body,
   min-height: 100vh;
   margin: 0;
   padding: 0;
-  background-color: #060b18;
-  color: #f1f5f9;
+  background-color: var(--bg-deep, #f4f7fb);
+  color: var(--text-primary, #0f172a);
 }
 
 body {
@@ -60,25 +60,26 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Custom dark scrollbars */
+/* Custom theme-aware scrollbars */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.6);
+  background: var(--scrollbar-track, rgba(148, 163, 184, 0.16));
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.35);
+  background: var(--scrollbar-thumb, rgba(100, 116, 139, 0.38));
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(245, 180, 35, 0.65);
+  background: var(--scrollbar-thumb-hover, rgba(217, 119, 6, 0.65));
 }
 
 code {

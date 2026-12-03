@@ -30,10 +30,10 @@ const ConfirmResetModal = ({ show, handleYes, handleNo, setShowModal }) => {
 			</Modal.Header>
 
 			<Modal.Body>
-				<p className="fs-5 mb-2 text-light">
+				<p className="fs-5 mb-2 modal-body-text">
 					Clear all sold players, team budgets, and saved browser data?
 				</p>
-				<p className="small text-warning mb-0">
+				<p className="small modal-warning-text mb-0">
 					This resets the auction back to the initial local team and player lists.
 				</p>
 			</Modal.Body>
@@ -58,7 +58,7 @@ const ConfirmfetchHistoryModal = ({ show, handleYes, handleNo, setShowModal }) =
 			</Modal.Header>
 
 			<Modal.Body>
-				<p className="fs-5 mb-0 text-light">Are you sure you want to fetch from history?</p>
+				<p className="fs-5 mb-0 modal-body-text">Are you sure you want to fetch from history?</p>
 			</Modal.Body>
 
 			<Modal.Footer className="justify-content-center">
@@ -88,7 +88,7 @@ const ConfirmFetchNextModal = ({ show, handleYes, handleNo, setShowModal, isProc
 			</Modal.Header>
 
 			<Modal.Body>
-				<p className="fs-5 mb-2 text-light">Skip this player?</p>
+				<p className="fs-5 mb-2 modal-body-text">Skip this player?</p>
 				<p className="fs-3 fw-bold mb-0">
 					<span className="clr-primary">
 						{getEntityId(currentPlayer) ? currentPlayer.Name : 'Current Player'}
@@ -177,7 +177,7 @@ const PlayerPhotoCard = ({ currentPlayer, currentBidPrice, previousBidPrice }) =
 							{currentPlayer?.Name || 'Player'}
 						</h2>
 						{currentPlayer?.Age && (
-							<div style={{ fontSize: '1rem', color: '#94a3b8' }}>
+							<div className="player-fallback-age">
 								Age: {currentPlayer.Age}
 							</div>
 						)}

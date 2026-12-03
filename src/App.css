@@ -1,27 +1,243 @@
 :root {
+  /* Default Light Theme Tokens */
+  --bg-deep: #f4f7fb;
+  --bg-canvas:
+    radial-gradient(ellipse 65% 50% at 15% 5%, rgba(245, 158, 11, 0.10), transparent 60%),
+    radial-gradient(ellipse 65% 55% at 88% 12%, rgba(14, 165, 233, 0.10), transparent 60%),
+    radial-gradient(ellipse 50% 45% at 50% 100%, rgba(99, 102, 241, 0.07), transparent 65%),
+    linear-gradient(160deg, #f8fafc 0%, #f1f5f9 50%, #eef2f7 100%);
+  --bg-surface: rgba(255, 255, 255, 0.94);
+  --bg-surface-elevated: #ffffff;
+  --bg-panel-gradient: linear-gradient(170deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.96) 100%);
+  --bg-subtle: #f8fafc;
+  --bg-muted: #f1f5f9;
+  --bg-input: #ffffff;
+  --bg-input-focus: #ffffff;
+  --border-subtle: rgba(15, 23, 42, 0.10);
+  --border-medium: rgba(15, 23, 42, 0.16);
+  --border-glow: rgba(217, 119, 6, 0.38);
+  --shadow-panel: 0 12px 34px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --shadow-card: 0 6px 20px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-modal: 0 24px 60px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(15, 23, 42, 0.06);
+
+  --accent-gold: #d97706;
+  --accent-cyan: #0284c7;
+  --accent-emerald: #16a34a;
+  --accent-rose: #e11d48;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --scrollbar-track: rgba(148, 163, 184, 0.16);
+  --scrollbar-thumb: rgba(100, 116, 139, 0.36);
+  --scrollbar-thumb-hover: rgba(217, 119, 6, 0.65);
+
+  /* Modals */
+  --modal-bg: linear-gradient(165deg, #ffffff 0%, #f8fafc 100%);
+  --modal-header-bg: #f8fafc;
+  --modal-footer-bg: #f8fafc;
+  --modal-border: rgba(217, 119, 6, 0.28);
+  --modal-divider: rgba(15, 23, 42, 0.10);
+  --modal-secondary-bg: #e2e8f0;
+  --modal-secondary-border: rgba(15, 23, 42, 0.14);
+  --modal-secondary-color: #1e293b;
+  --modal-warning-color: #b45309;
+
+  /* Secondary buttons */
+  --sec-btn-bg: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+  --sec-btn-hover-bg: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+  --sec-btn-color: #1e293b;
+  --sec-btn-hover-color: #0f172a;
+  --sec-btn-disabled-bg: rgba(241, 245, 249, 0.7);
+  --sec-btn-disabled-color: rgba(100, 116, 139, 0.55);
+
+  /* Status alerts */
+  --alert-bg: rgba(255, 255, 255, 0.96);
+  --alert-text: #0f172a;
+  --alert-success-bg: #ecfdf5;
+  --alert-success-text: #065f46;
+  --alert-warning-bg: #fffbeb;
+  --alert-warning-text: #92400e;
+  --alert-danger-bg: #fff1f2;
+  --alert-danger-text: #9f1239;
+  --alert-info-bg: #f0f9ff;
+  --alert-info-text: #075985;
+
+  /* Autocomplete & Direct Assign tokens */
+  --chip-bg: #ffffff;
+  --chip-border: rgba(15, 23, 42, 0.14);
+  --chip-text: #334155;
+  --chip-hover-bg: #f8fafc;
+  --chip-hover-text: #0f172a;
+  --chip-count-bg: rgba(15, 23, 42, 0.08);
+  --kbd-bg: rgba(15, 23, 42, 0.06);
+  --kbd-border: rgba(15, 23, 42, 0.18);
+  --search-border: rgba(2, 132, 199, 0.32);
+  --search-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05), 0 2px 8px rgba(15, 23, 42, 0.05);
+  --search-placeholder: #64748b;
+  --clear-btn-bg: rgba(15, 23, 42, 0.08);
+  --clear-btn-color: #475569;
+  --modal-list-bg: #f8fafc;
+  --dropdown-hover-bg: rgba(14, 165, 233, 0.12);
+  --dropdown-hover-text: #0f172a;
+  --dropdown-active-bg: rgba(245, 158, 11, 0.14);
+  --dropdown-active-border: rgba(217, 119, 6, 0.42);
+  --sold-item-bg: rgba(241, 245, 249, 0.85);
+  --sold-item-text: #64748b;
+  --count-badge-bg: rgba(14, 165, 233, 0.12);
+  --count-badge-border: rgba(2, 132, 199, 0.35);
+  --count-badge-text: #0369a1;
+  --badge-owner-bg: rgba(168, 85, 247, 0.14);
+  --badge-owner-border: rgba(147, 51, 234, 0.35);
+  --badge-owner-text: #6b21a8;
+  --badge-female-bg: rgba(244, 114, 182, 0.16);
+  --badge-female-border: rgba(219, 39, 119, 0.35);
+  --badge-female-text: #9d174d;
+  --badge-senior-bg: rgba(34, 197, 94, 0.14);
+  --badge-senior-border: rgba(22, 163, 74, 0.35);
+  --badge-senior-text: #166534;
+  --badge-pending-bg: rgba(244, 63, 94, 0.12);
+  --badge-pending-border: rgba(225, 29, 72, 0.35);
+  --badge-pending-text: #be123c;
+  --badge-sold-bg: rgba(34, 197, 94, 0.14);
+  --badge-sold-border: rgba(22, 163, 74, 0.38);
+  --badge-sold-text: #15803d;
+  --trigger-btn-bg: #ffffff;
+  --trigger-btn-border: rgba(2, 132, 199, 0.32);
+  --trigger-btn-color: #0284c7;
+  --trigger-btn-hover-bg: rgba(245, 158, 11, 0.12);
+  --trigger-btn-hover-color: #b45309;
+  --option-bg: #ffffff;
+  --danger-text: #e11d48;
+  --sold-for-bg: #f8fafc;
+  --sold-for-text: #1e293b;
+  --price-input-bg: #ffffff;
+  --price-input-text: #0f172a;
+}
+
+[data-theme="dark"] {
   --bg-deep: #060b18;
+  --bg-canvas:
+    radial-gradient(ellipse 65% 50% at 15% 5%, rgba(245, 180, 35, 0.14), transparent 60%),
+    radial-gradient(ellipse 65% 55% at 88% 12%, rgba(56, 189, 248, 0.14), transparent 60%),
+    radial-gradient(ellipse 50% 45% at 50% 100%, rgba(99, 102, 241, 0.12), transparent 65%),
+    linear-gradient(160deg, #060b18 0%, #0b1326 48%, #070d1d 100%);
   --bg-surface: rgba(11, 18, 36, 0.84);
   --bg-surface-elevated: rgba(17, 27, 52, 0.92);
+  --bg-panel-gradient: linear-gradient(170deg, rgba(13, 21, 42, 0.92) 0%, rgba(8, 13, 28, 0.94) 100%);
+  --bg-subtle: rgba(6, 11, 24, 0.65);
+  --bg-muted: rgba(15, 23, 42, 0.82);
+  --bg-input: rgba(6, 11, 24, 0.85);
+  --bg-input-focus: rgba(9, 15, 32, 0.96);
   --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-medium: rgba(148, 163, 184, 0.25);
   --border-glow: rgba(245, 180, 35, 0.45);
+  --shadow-panel: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.42);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.05);
+
   --accent-gold: #f5b423;
   --accent-cyan: #38bdf8;
-  --accent-emerald: #22c55e;
+  --accent-emerald: #4ade80;
   --accent-rose: #f43f5e;
   --text-primary: #f8fafc;
   --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --scrollbar-track: rgba(15, 23, 42, 0.6);
+  --scrollbar-thumb: rgba(148, 163, 184, 0.35);
+  --scrollbar-thumb-hover: rgba(245, 180, 35, 0.65);
+
+  /* Modals */
+  --modal-bg: linear-gradient(160deg, #0f172a 0%, #15223e 100%);
+  --modal-header-bg: rgba(6, 11, 24, 0.45);
+  --modal-footer-bg: rgba(6, 11, 24, 0.35);
+  --modal-border: rgba(245, 180, 35, 0.28);
+  --modal-divider: rgba(148, 163, 184, 0.16);
+  --modal-secondary-bg: rgba(51, 65, 85, 0.85);
+  --modal-secondary-border: rgba(148, 163, 184, 0.3);
+  --modal-secondary-color: #e2e8f0;
+  --modal-warning-color: #fbbf24;
+
+  /* Secondary buttons */
+  --sec-btn-bg: linear-gradient(180deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%);
+  --sec-btn-hover-bg: linear-gradient(180deg, rgba(51, 65, 85, 0.98) 0%, rgba(30, 41, 59, 0.98) 100%);
+  --sec-btn-color: #e2e8f0;
+  --sec-btn-hover-color: #ffffff;
+  --sec-btn-disabled-bg: rgba(15, 23, 42, 0.55);
+  --sec-btn-disabled-color: rgba(148, 163, 184, 0.45);
+
+  /* Status alerts */
+  --alert-bg: rgba(15, 23, 42, 0.92);
+  --alert-text: #f1f5f9;
+  --alert-success-bg: rgba(16, 42, 32, 0.92);
+  --alert-success-text: #dcfce7;
+  --alert-warning-bg: rgba(45, 34, 14, 0.92);
+  --alert-warning-text: #fef3c7;
+  --alert-danger-bg: rgba(52, 16, 26, 0.92);
+  --alert-danger-text: #ffe4e6;
+  --alert-info-bg: rgba(12, 34, 54, 0.92);
+  --alert-info-text: #e0f2fe;
+
+  /* Autocomplete & Direct Assign tokens */
+  --chip-bg: rgba(15, 23, 42, 0.85);
+  --chip-border: rgba(148, 163, 184, 0.24);
+  --chip-text: #cbd5e1;
+  --chip-hover-bg: rgba(30, 41, 59, 0.95);
+  --chip-hover-text: #ffffff;
+  --chip-count-bg: rgba(0, 0, 0, 0.22);
+  --kbd-bg: rgba(255, 255, 255, 0.12);
+  --kbd-border: rgba(255, 255, 255, 0.25);
+  --search-border: rgba(56, 189, 248, 0.35);
+  --search-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.25);
+  --search-placeholder: #64748b;
+  --clear-btn-bg: rgba(148, 163, 184, 0.16);
+  --clear-btn-color: #cbd5e1;
+  --modal-list-bg: rgba(6, 11, 24, 0.72);
+  --dropdown-hover-bg: rgba(56, 189, 248, 0.2);
+  --dropdown-hover-text: #ffffff;
+  --dropdown-active-bg: rgba(245, 180, 35, 0.18);
+  --dropdown-active-border: rgba(245, 180, 35, 0.38);
+  --sold-item-bg: rgba(15, 23, 42, 0.45);
+  --sold-item-text: #94a3b8;
+  --count-badge-bg: rgba(56, 189, 248, 0.18);
+  --count-badge-border: rgba(56, 189, 248, 0.45);
+  --count-badge-text: #7dd3fc;
+  --badge-owner-bg: rgba(168, 85, 247, 0.28);
+  --badge-owner-border: rgba(192, 132, 252, 0.45);
+  --badge-owner-text: #e9d5ff;
+  --badge-female-bg: rgba(244, 114, 182, 0.24);
+  --badge-female-border: rgba(244, 114, 182, 0.45);
+  --badge-female-text: #fbcfe8;
+  --badge-senior-bg: rgba(74, 222, 128, 0.22);
+  --badge-senior-border: rgba(74, 222, 128, 0.45);
+  --badge-senior-text: #bbf7d0;
+  --badge-pending-bg: rgba(244, 63, 94, 0.26);
+  --badge-pending-border: rgba(251, 113, 133, 0.5);
+  --badge-pending-text: #fecdd3;
+  --badge-sold-bg: rgba(34, 197, 94, 0.25);
+  --badge-sold-border: rgba(74, 222, 128, 0.5);
+  --badge-sold-text: #86efac;
+  --trigger-btn-bg: rgba(15, 23, 42, 0.88);
+  --trigger-btn-border: rgba(56, 189, 248, 0.35);
+  --trigger-btn-color: #7dd3fc;
+  --trigger-btn-hover-bg: rgba(245, 180, 35, 0.18);
+  --trigger-btn-hover-color: #fbbf24;
+  --option-bg: #0f172a;
+  --danger-text: #fb7185;
+  --sold-for-bg: rgba(6, 11, 24, 0.65);
+  --sold-for-text: #e2e8f0;
+  --price-input-bg: rgba(15, 23, 42, 0.95);
+  --price-input-text: #ffffff;
 }
 
 .App {
   text-align: center;
   position: relative;
   min-height: 100vh;
-  background:
-    radial-gradient(ellipse 65% 50% at 15% 5%, rgba(245, 180, 35, 0.14), transparent 60%),
-    radial-gradient(ellipse 65% 55% at 88% 12%, rgba(56, 189, 248, 0.14), transparent 60%),
-    radial-gradient(ellipse 50% 45% at 50% 100%, rgba(99, 102, 241, 0.12), transparent 65%),
-    linear-gradient(160deg, #060b18 0%, #0b1326 48%, #070d1d 100%);
+  background: var(--bg-canvas);
   color: var(--text-primary);
+  transition: background 0.25s ease, color 0.2s ease;
 }
 
 .page-c {
@@ -40,7 +256,58 @@
     height: auto;
     min-height: 100vh;
     overflow: visible;
+    padding-bottom: 68px;
   }
+}
+
+/* Bottom-Right Floating Theme Toggle */
+.theme-toggle-btn {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1040;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-medium);
+  background: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+  backdrop-filter: blur(12px);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+[data-theme="dark"] .theme-toggle-btn {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+
+.theme-toggle-btn:hover {
+  border-color: var(--accent-gold);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(217, 119, 6, 0.22);
+}
+
+.theme-toggle-btn:active {
+  transform: translateY(0);
+}
+
+.theme-toggle-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-gold);
+}
+
+.theme-toggle-label {
+  line-height: 1;
 }
 
 /* Typography & Utility Classes */
@@ -60,22 +327,30 @@
 }
 
 .clr-primary {
-  color: #f5b423;
+  color: var(--accent-gold);
 }
 
 .clr-secondary {
-  color: #38bdf8;
+  color: var(--accent-cyan);
 }
 
 .clr-tertiary {
-  color: #4ade80;
+  color: var(--accent-emerald);
+}
+
+.modal-body-text {
+  color: var(--text-primary);
+}
+
+.modal-warning-text {
+  color: var(--modal-warning-color);
 }
 
 .bg-color-secn-btn,
 .btn.bg-color-secn-btn {
-  background: linear-gradient(180deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%);
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  color: #e2e8f0;
+  background: var(--sec-btn-bg);
+  border: 1px solid var(--border-medium);
+  color: var(--sec-btn-color);
   font-weight: 600;
   border-radius: 10px;
   padding: 7px 10px;
@@ -84,18 +359,18 @@
 
 .bg-color-secn-btn:hover:not(:disabled),
 .btn.bg-color-secn-btn:hover:not(:disabled) {
-  background: linear-gradient(180deg, rgba(51, 65, 85, 0.98) 0%, rgba(30, 41, 59, 0.98) 100%);
+  background: var(--sec-btn-hover-bg);
   border-color: var(--accent-gold);
-  color: #ffffff;
+  color: var(--sec-btn-hover-color);
   transform: translateY(-1px);
   box-shadow: 0 4px 14px rgba(245, 180, 35, 0.2);
 }
 
 .bg-color-secn-btn:disabled,
 .btn.bg-color-secn-btn:disabled {
-  background: rgba(15, 23, 42, 0.55);
-  border-color: rgba(148, 163, 184, 0.12);
-  color: rgba(148, 163, 184, 0.45);
+  background: var(--sec-btn-disabled-bg);
+  border-color: var(--border-subtle);
+  color: var(--sec-btn-disabled-color);
   cursor: not-allowed;
 }
 
@@ -107,24 +382,28 @@
   width: inherit;
 }
 
-/* Broadcast Dark Modals */
+/* Theme-Aware Modals */
 .modal-content {
-  background: linear-gradient(160deg, #0f172a 0%, #15223e 100%);
-  border: 1px solid rgba(245, 180, 35, 0.28);
+  background: var(--modal-bg);
+  border: 1px solid var(--modal-border);
   border-radius: 18px;
-  color: #f8fafc;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-modal);
   overflow: hidden;
 }
 
 .modal-header {
-  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
-  background: rgba(6, 11, 24, 0.45);
+  border-bottom: 1px solid var(--modal-divider);
+  background: var(--modal-header-bg);
   padding: 16px 22px;
 }
 
+[data-theme="dark"] .modal-header .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
 .modal-title {
-  color: #f8fafc;
+  color: var(--text-primary);
   font-weight: 700;
   letter-spacing: 0.3px;
 }
@@ -134,8 +413,8 @@
 }
 
 .modal-footer {
-  border-top: 1px solid rgba(148, 163, 184, 0.16);
-  background: rgba(6, 11, 24, 0.35);
+  border-top: 1px solid var(--modal-divider);
+  background: var(--modal-footer-bg);
   padding: 14px 22px;
   gap: 10px;
 }
@@ -161,51 +440,70 @@
 }
 
 .modal-footer .btn-secondary {
-  background: rgba(51, 65, 85, 0.85);
-  border-color: rgba(148, 163, 184, 0.3);
-  color: #e2e8f0;
+  background: var(--modal-secondary-bg);
+  border-color: var(--modal-secondary-border);
+  color: var(--modal-secondary-color);
+}
+
+.modal-footer .btn-secondary:hover {
+  opacity: 0.9;
 }
 
 .modal-backdrop.show {
+  opacity: 0.48;
+}
+
+[data-theme="dark"] .modal-backdrop.show {
   opacity: 0.72;
 }
 
 /* Status Banner Toast */
 .auction-status-alert {
-  background: rgba(15, 23, 42, 0.92) !important;
-  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  background: var(--alert-bg) !important;
+  border: 1px solid var(--border-subtle) !important;
   border-left-width: 4px !important;
-  color: #f1f5f9 !important;
+  color: var(--alert-text) !important;
   border-radius: 10px !important;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
   font-size: 0.85rem !important;
   font-weight: 500;
 }
 
+[data-theme="dark"] .auction-status-alert {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
 .auction-status-alert.alert-success {
   border-left-color: #22c55e !important;
-  background: rgba(16, 42, 32, 0.92) !important;
+  background: var(--alert-success-bg) !important;
+  color: var(--alert-success-text) !important;
 }
 
 .auction-status-alert.alert-warning {
   border-left-color: #f5b423 !important;
-  background: rgba(45, 34, 14, 0.92) !important;
+  background: var(--alert-warning-bg) !important;
+  color: var(--alert-warning-text) !important;
 }
 
 .auction-status-alert.alert-danger {
   border-left-color: #f43f5e !important;
-  background: rgba(52, 16, 26, 0.92) !important;
+  background: var(--alert-danger-bg) !important;
+  color: var(--alert-danger-text) !important;
 }
 
 .auction-status-alert.alert-info {
   border-left-color: #38bdf8 !important;
-  background: rgba(12, 34, 54, 0.92) !important;
+  background: var(--alert-info-bg) !important;
+  color: var(--alert-info-text) !important;
 }
 
 .auction-status-alert .btn-close {
-  filter: invert(1) grayscale(100%) brightness(200%);
   opacity: 0.7;
   padding: 0.65rem 0.85rem;
+}
+
+[data-theme="dark"] .auction-status-alert .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
 }
 
 /* Role Badges for Roster */

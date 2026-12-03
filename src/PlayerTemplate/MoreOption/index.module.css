@@ -8,9 +8,9 @@
     width: 36px;
     height: 36px;
     border-radius: 10px;
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    background: rgba(15, 23, 42, 0.88);
-    color: #7dd3fc;
+    border: 1px solid var(--trigger-btn-border);
+    background: var(--trigger-btn-bg);
+    color: var(--trigger-btn-color);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -20,30 +20,30 @@
 }
 
 .triggerBtn:hover {
-    border-color: #f5b423;
-    background: rgba(245, 180, 35, 0.18);
-    color: #fbbf24;
+    border-color: var(--accent-gold);
+    background: var(--trigger-btn-hover-bg);
+    color: var(--trigger-btn-hover-color);
     transform: translateY(-1px);
     box-shadow: 0 4px 12px rgba(245, 180, 35, 0.25);
 }
 
 .fs-2 {
     font-size: 1rem;
-    background-color: rgba(6, 11, 24, 0.85) !important;
-    color: #f8fafc !important;
-    border: 1px solid rgba(148, 163, 184, 0.3) !important;
+    background-color: var(--bg-input) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-medium) !important;
     border-radius: 10px !important;
     padding: 10px 12px !important;
 }
 
 .fs-2:focus {
-    border-color: #f5b423 !important;
+    border-color: var(--accent-gold) !important;
     box-shadow: 0 0 0 3px rgba(245, 180, 35, 0.2) !important;
 }
 
 .fs-2 option {
-    background-color: #0f172a;
-    color: #f8fafc;
+    background-color: var(--option-bg);
+    color: var(--text-primary);
 }
 
 .form-wrapper,
@@ -52,7 +52,7 @@
 }
 
 .red {
-    color: #fb7185;
+    color: var(--danger-text);
     font-weight: 700;
 }
 
@@ -63,7 +63,7 @@
 .form-label {
     font-size: 0.88rem;
     font-weight: 600;
-    color: #cbd5e1;
+    color: var(--text-secondary);
     margin-bottom: 6px;
 }
 
@@ -74,9 +74,9 @@
     align-items: center;
     padding: 10px 14px;
     border-radius: 10px;
-    background: rgba(6, 11, 24, 0.65);
-    border: 1px solid rgba(148, 163, 184, 0.2);
-    color: #e2e8f0;
+    background: var(--sold-for-bg);
+    border: 1px solid var(--border-medium);
+    color: var(--sold-for-text);
 }
 
 .sold-for > * {
@@ -87,15 +87,15 @@
     width: 9ch;
     padding: 6px 8px;
     border-radius: 8px;
-    border: 1px solid rgba(245, 180, 35, 0.5);
-    background: rgba(15, 23, 42, 0.95);
-    color: #ffffff;
+    border: 1px solid rgba(217, 119, 6, 0.5);
+    background: var(--price-input-bg);
+    color: var(--price-input-text);
     font-weight: 700;
     text-align: center;
     outline: none;
 }
 
 .priceInput:focus {
-    border-color: #f5b423;
+    border-color: var(--accent-gold);
     box-shadow: 0 0 0 2px rgba(245, 180, 35, 0.25);
 }

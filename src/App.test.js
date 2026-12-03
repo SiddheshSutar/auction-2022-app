@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Provider } from "react-redux";
 import { configureStore } from "@reduxjs/toolkit";
-import App from "./App";
+import App, { THEME_STORAGE_KEY } from "./App";
 import TeamButtons from "./TeamButtons";
 import { createAppStore } from "./store";
 import storeReducer, {
@@ -432,4 +432,40 @@ describe("App integration", () => {
         expect(localStorage.getItem(LOCAL_STORAGE_KEY)).toBeNull();
         render2.unmount();
     }, 25000);
+
+    test("defaults to light theme, toggles to dark theme at bottom-right, and persists preference across refresh", async () => {
+        const { unmount } = render(<App customStore={createAppStore()} />);
+        expect(await screen.findByText(/Select a Player to Auction/i)).toBeInTheDocument();
+
+        // Defaults to light theme
+        expect(document.documentElement).toHaveAttribute("data-theme", "light");
+        const toggleBtn = screen.getByRole("button", { name: /Switch to Dark Mode/i });
+        expect(toggleBtn).toHaveAttribute("aria-pressed", "false");
+
+        // Toggle to dark theme
+        userEvent.click(toggleBtn);
+        await waitFor(() => {
+            expect(document.documentElement).toHaveAttribute("data-theme", "dark");
+        });
+        expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe("dark");
+        expect(
+            screen.getByRole("button", { name: /Switch to Light Mode/i })
+        ).toHaveAttribute("aria-pressed", "true");
+
+        // Simulated refresh preserves dark theme
+        unmount();
+        const render2 = render(<App customStore={createAppStore()} />);
+        expect(await screen.findByText(/Select a Player to Auction/i)).toBeInTheDocument();
+        await waitFor(() => {
+            expect(document.documentElement).toHaveAttribute("data-theme", "dark");
+        });
+
+        // Toggle back to light theme
+        userEvent.click(screen.getByRole("button", { name: /Switch to Light Mode/i }));
+        await waitFor(() => {
+            expect(document.documentElement).toHaveAttribute("data-theme", "light");
+        });
+        expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe("light");
+        render2.unmount();
+    });
 });

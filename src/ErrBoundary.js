@@ -30,7 +30,11 @@ class ErrorBoundary extends React.Component {
             return (
                 <div
                     className="d-flex flex-column justify-content-center align-items-center text-center p-5"
-                    style={{ minHeight: "100vh", background: "#0e0045", color: "#fff" }}
+                    style={{
+                        minHeight: "100vh",
+                        background: "var(--bg-deep, #f4f7fb)",
+                        color: "var(--text-primary, #0f172a)",
+                    }}
                 >
                     <h1 className="mb-3">Something went wrong</h1>
                     <p className="mb-4 opacity-75">{this.state.errorMessage}</p>
@@ -44,7 +48,7 @@ class ErrorBoundary extends React.Component {
                         </button>
                         <button
                             type="button"
-                            className="btn btn-outline-light btn-lg"
+                            className="btn btn-outline-secondary btn-lg"
                             onClick={this.handleReload}
                         >
                             Reload App

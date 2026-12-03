@@ -18,9 +18,9 @@
     gap: 6px;
     padding: 4px 10px;
     border-radius: 999px;
-    border: 1px solid rgba(148, 163, 184, 0.24);
-    background: rgba(15, 23, 42, 0.85);
-    color: #cbd5e1;
+    border: 1px solid var(--chip-border);
+    background: var(--chip-bg);
+    color: var(--chip-text);
     font-size: 0.76rem;
     font-weight: 600;
     cursor: pointer;
@@ -28,9 +28,9 @@
 }
 
 .filterChip:hover:not(:disabled) {
-    border-color: rgba(245, 180, 35, 0.65);
-    background: rgba(30, 41, 59, 0.95);
-    color: #ffffff;
+    border-color: rgba(217, 119, 6, 0.65);
+    background: var(--chip-hover-bg);
+    color: var(--chip-hover-text);
     transform: translateY(-1px);
 }
 
@@ -43,46 +43,50 @@
     border-color: #f5b423;
     background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
     color: #0b1120;
-    box-shadow: 0 0 14px rgba(245, 180, 35, 0.38);
+    box-shadow: 0 0 14px rgba(245, 180, 35, 0.34);
 }
 
 .chip_f.filterChipActive {
     background: linear-gradient(135deg, #f9a8d4 0%, #f472b6 100%);
     border-color: #f472b6;
     color: #3b0724;
-    box-shadow: 0 0 14px rgba(244, 114, 182, 0.38);
+    box-shadow: 0 0 14px rgba(244, 114, 182, 0.34);
 }
 
 .chip_s.filterChipActive {
     background: linear-gradient(135deg, #86efac 0%, #4ade80 100%);
     border-color: #4ade80;
     color: #052e16;
-    box-shadow: 0 0 14px rgba(74, 222, 128, 0.35);
+    box-shadow: 0 0 14px rgba(74, 222, 128, 0.32);
 }
 
 .chip_c.filterChipActive {
     background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
     border-color: #fbbf24;
     color: #0b1120;
-    box-shadow: 0 0 14px rgba(251, 191, 36, 0.42);
+    box-shadow: 0 0 14px rgba(251, 191, 36, 0.38);
 }
 
 .chipCount {
-    background-color: rgba(0, 0, 0, 0.22);
+    background-color: var(--chip-count-bg);
     padding: 1px 6px;
     border-radius: 999px;
     font-size: 0.7rem;
     font-variant-numeric: tabular-nums;
 }
 
+.filterChipActive .chipCount {
+    background-color: rgba(0, 0, 0, 0.14);
+}
+
 .shortcutKbd {
-    background-color: rgba(255, 255, 255, 0.12);
+    background-color: var(--kbd-bg);
     color: inherit;
     padding: 0 4px;
     border-radius: 4px;
     font-size: 0.65rem;
     font-family: monospace;
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    border: 1px solid var(--kbd-border);
     opacity: 0.9;
 }
 
@@ -100,7 +104,7 @@
 .searchIcon {
     position: absolute;
     left: 12px;
-    color: #94a3b8;
+    color: var(--text-muted);
     pointer-events: none;
     display: flex;
     align-items: center;
@@ -111,29 +115,29 @@
     padding: 10px 36px 10px 38px;
     font-size: 0.92rem;
     border-radius: 12px;
-    border: 1.5px solid rgba(56, 189, 248, 0.35);
-    background: rgba(6, 11, 24, 0.85);
-    color: #f8fafc;
+    border: 1.5px solid var(--search-border);
+    background: var(--bg-input);
+    color: var(--text-primary);
     font-weight: 500;
     outline: none;
-    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.25);
+    box-shadow: var(--search-shadow);
     transition: all 0.18s ease;
 }
 
 .searchInput::placeholder {
-    color: #64748b;
+    color: var(--search-placeholder);
 }
 
 .searchInput:focus {
-    border-color: #f5b423;
-    background: rgba(9, 15, 32, 0.96);
-    box-shadow: 0 0 0 3px rgba(245, 180, 35, 0.2), 0 6px 18px rgba(0, 0, 0, 0.35);
+    border-color: var(--accent-gold);
+    background: var(--bg-input-focus);
+    box-shadow: 0 0 0 3px rgba(245, 180, 35, 0.2), 0 4px 14px rgba(15, 23, 42, 0.08);
 }
 
 .clearBtn {
     position: absolute;
     right: 10px;
-    background: rgba(148, 163, 184, 0.16);
+    background: var(--clear-btn-bg);
     border: none;
     border-radius: 50%;
     width: 22px;
@@ -143,13 +147,13 @@
     justify-content: center;
     font-size: 1rem;
     line-height: 1;
-    color: #cbd5e1;
+    color: var(--clear-btn-color);
     cursor: pointer;
     transition: all 0.15s ease;
 }
 
 .clearBtn:hover {
-    background: rgba(244, 63, 94, 0.35);
+    background: rgba(244, 63, 94, 0.85);
     color: #ffffff;
 }
 
@@ -160,15 +164,15 @@
 }
 
 .searchModalContent {
-    background: linear-gradient(165deg, #0f1b38 0%, #091024 100%) !important;
-    border: 1px solid rgba(245, 180, 35, 0.38) !important;
+    background: var(--modal-bg) !important;
+    border: 1px solid var(--modal-border) !important;
     border-radius: 18px !important;
-    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78), 0 0 30px rgba(245, 180, 35, 0.12) !important;
+    box-shadow: var(--shadow-modal) !important;
 }
 
 .modalHeader {
     padding: 14px 20px !important;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.16) !important;
+    border-bottom: 1px solid var(--modal-divider) !important;
 }
 
 .modalTitleRow {
@@ -180,7 +184,7 @@
 .modalTitle {
     font-size: 1.15rem !important;
     font-weight: 800 !important;
-    color: #f8fafc !important;
+    color: var(--text-primary) !important;
     margin: 0;
 }
 
@@ -189,9 +193,9 @@
     font-weight: 700;
     padding: 3px 10px;
     border-radius: 999px;
-    background: rgba(56, 189, 248, 0.18);
-    border: 1px solid rgba(56, 189, 248, 0.45);
-    color: #7dd3fc;
+    background: var(--count-badge-bg);
+    border: 1px solid var(--count-badge-border);
+    color: var(--count-badge-text);
     font-variant-numeric: tabular-nums;
 }
 
@@ -207,8 +211,8 @@
     min-height: 180px;
     overflow-y: auto;
     border-radius: 12px;
-    background: rgba(6, 11, 24, 0.72);
-    border: 1px solid rgba(148, 163, 184, 0.16);
+    background: var(--modal-list-bg);
+    border: 1px solid var(--border-subtle);
 }
 
 .dropdownItem {
@@ -218,7 +222,7 @@
     padding: 9px 12px;
     border-radius: 9px;
     cursor: pointer;
-    color: #f1f5f9;
+    color: var(--text-primary);
     font-size: 0.94rem;
     font-weight: 500;
     transition: background-color 0.12s ease;
@@ -229,21 +233,21 @@
 }
 
 .highlighted {
-    background-color: rgba(56, 189, 248, 0.2);
-    color: #ffffff;
+    background-color: var(--dropdown-hover-bg);
+    color: var(--dropdown-hover-text);
 }
 
 .activePlayer {
     font-weight: 700;
-    background-color: rgba(245, 180, 35, 0.18);
-    border: 1px solid rgba(245, 180, 35, 0.38);
+    background-color: var(--dropdown-active-bg);
+    border: 1px solid var(--dropdown-active-border);
 }
 
 .soldItem {
-    opacity: 0.42;
+    opacity: 0.5;
     cursor: not-allowed;
-    background-color: rgba(15, 23, 42, 0.45);
-    color: #94a3b8;
+    background-color: var(--sold-item-bg);
+    color: var(--sold-item-text);
     user-select: none;
 }
 
@@ -284,39 +288,39 @@
 }
 
 .badge_owner {
-    background: rgba(168, 85, 247, 0.28);
-    border: 1px solid rgba(192, 132, 252, 0.45);
-    color: #e9d5ff;
+    background: var(--badge-owner-bg);
+    border: 1px solid var(--badge-owner-border);
+    color: var(--badge-owner-text);
 }
 
 .badge_female {
-    background: rgba(244, 114, 182, 0.24);
-    border: 1px solid rgba(244, 114, 182, 0.45);
-    color: #fbcfe8;
+    background: var(--badge-female-bg);
+    border: 1px solid var(--badge-female-border);
+    color: var(--badge-female-text);
 }
 
 .badge_senior {
-    background: rgba(74, 222, 128, 0.22);
-    border: 1px solid rgba(74, 222, 128, 0.45);
-    color: #bbf7d0;
+    background: var(--badge-senior-bg);
+    border: 1px solid var(--badge-senior-border);
+    color: var(--badge-senior-text);
 }
 
 .badge_pending {
-    background: rgba(244, 63, 94, 0.26);
-    border: 1px solid rgba(251, 113, 133, 0.5);
-    color: #fecdd3;
+    background: var(--badge-pending-bg);
+    border: 1px solid var(--badge-pending-border);
+    color: var(--badge-pending-text);
 }
 
 .badge_sold {
-    background: rgba(34, 197, 94, 0.25);
-    border: 1px solid rgba(74, 222, 128, 0.5);
-    color: #86efac;
+    background: var(--badge-sold-bg);
+    border: 1px solid var(--badge-sold-border);
+    color: var(--badge-sold-text);
 }
 
 .emptyItem {
     padding: 20px 12px;
     text-align: center;
-    color: #94a3b8;
+    color: var(--text-secondary);
     font-style: italic;
     font-size: 0.9rem;
 }
@@ -329,6 +333,6 @@
     gap: 8px;
     margin-top: 10px;
     font-size: 0.72rem;
-    color: #64748b;
+    color: var(--text-muted);
     letter-spacing: 0.2px;
 }
