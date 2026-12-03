@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import './index.css';
-import { Alert, Modal, Button, Row } from 'react-bootstrap';
+import { Alert, Modal, Button } from 'react-bootstrap';
 import { useSelector, useDispatch } from 'react-redux';
 import {
 	setCurrentBidPrice,
@@ -423,67 +423,70 @@ const PlayerCard = () => {
 	};
 
 	const actionControlsBlock = (
-		<>
-			<div className="add-on-btns-row" style={{ display: 'none' }}>
-				<Button
-					size="sm"
-					className="bg-color-secn-btn"
-					onClick={() => setShowModal(true)}
-				>
-					Fetch From history ?
-				</Button>
-				<Button
-					size="sm"
-					className="bg-color-secn-btn"
-					disabled={!canStartPending || isProcessing}
-					onClick={handlePendingListStartClick}
-				>
-					Start pending player&apos;s auction
-					{pendingPlayers.length > 0 ? ` (${pendingPlayers.length})` : ''}
-				</Button>
-				<Button
-					size="sm"
-					className="bg-color-secn-btn width-inherit"
-					disabled={disableNext || isProcessing}
-					onClick={handleNextButtonClick}
-				>
-					Next Player
-				</Button>
-			</div>
-
-			<PlayerSearchAutocomplete />
-		</>
+		<div className="add-on-btns-row" style={{ display: 'none' }}>
+			<Button
+				size="sm"
+				className="bg-color-secn-btn"
+				onClick={() => setShowModal(true)}
+			>
+				Fetch From history ?
+			</Button>
+			<Button
+				size="sm"
+				className="bg-color-secn-btn"
+				disabled={!canStartPending || isProcessing}
+				onClick={handlePendingListStartClick}
+			>
+				Start pending player&apos;s auction
+				{pendingPlayers.length > 0 ? ` (${pendingPlayers.length})` : ''}
+			</Button>
+			<Button
+				size="sm"
+				className="bg-color-secn-btn width-inherit"
+				disabled={disableNext || isProcessing}
+				onClick={handleNextButtonClick}
+			>
+				Next Player
+			</Button>
+		</div>
 	);
 
 	return (
-		<div className="container left-c">
-			<div className="studio-header">
-				<div className="studio-brand">
-					<img
-						src={`${process.env.PUBLIC_URL}/SSPL_logo.jpeg`}
-						alt="SSPL Logo"
-						className="studio-logo"
-					/>
-					<span className="live-dot" />
-					<span>Premier Auction</span>
-				</div>
-				<div className="studio-header-right">
-					<div className="studio-round-pill">
-						Round {roundNumber} &bull; {soldPlayers.length}/{masterList.length} Sold
+		<div className="left-column">
+			<div className="left-brand-header">
+				<img
+					src={`${process.env.PUBLIC_URL}/SSPL_logo.jpeg`}
+					alt="SSPL Logo"
+					className="studio-logo"
+				/>
+				<div className="left-brand-details">
+					<div className="left-brand-text">
+						<span className="left-brand-title">SSPL Auction</span>
+						<span className="left-brand-subtitle">
+							<span className="live-dot" />
+							<span>Premier Auction</span>
+						</span>
 					</div>
-					{!API_BASED_APP && (
-						<button
-							type="button"
-							className="studio-reset-btn"
-							title="Reset auction & clear saved browser data"
-							aria-label="Reset Auction"
-							onClick={() => setShowResetModal(true)}
-						>
-							Reset
-						</button>
-					)}
+					<div className="studio-header-right">
+						<div className="studio-round-pill">
+							Round {roundNumber} &bull; {soldPlayers.length}/{masterList.length} Sold
+						</div>
+						{!API_BASED_APP && (
+							<button
+								type="button"
+								className="studio-reset-btn"
+								title="Reset auction & clear saved browser data"
+								aria-label="Reset Auction"
+								onClick={() => setShowResetModal(true)}
+							>
+								Reset
+							</button>
+						)}
+					</div>
 				</div>
 			</div>
+
+			<div className="container left-c">
 
 			{statusMessage?.text && (
 				<Alert
@@ -573,6 +576,7 @@ const PlayerCard = () => {
 								Round {roundNumber} &bull; Unsold: {unsoldCount} &bull; Pending:{' '}
 								{pendingPlayers.length}
 							</div>
+							<PlayerSearchAutocomplete />
 						</div>
 						{actionControlsBlock}
 					</div>
@@ -604,6 +608,7 @@ const PlayerCard = () => {
 									</span>
 								))}
 								{currentPlayer.Age && <span>Age {currentPlayer.Age}</span>}
+								<PlayerSearchAutocomplete />
 							</div>
 						</div>
 
@@ -674,7 +679,6 @@ const PlayerCard = () => {
 				</div>
 			)}
 
-			<Row className="mt-2">
 				{showResetModal && (
 					<ConfirmResetModal
 						show={showResetModal}
@@ -700,7 +704,7 @@ const PlayerCard = () => {
 						isProcessing={isProcessing}
 					/>
 				)}
-			</Row>
+			</div>
 		</div>
 	);
 };

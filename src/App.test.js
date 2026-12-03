@@ -105,8 +105,10 @@ describe("App integration", () => {
         render(<App customStore={createAppStore()} />);
         expect(await screen.findByText(/Select a Player to Auction/i)).toBeInTheDocument();
 
-        // 1. Click Female chip -> dropdown shows only Female players
-        userEvent.click(screen.getByRole("button", { name: /Female/i }));
+        // 1. Open search modal via search icon & click Female chip -> shows only Female players
+        expect(screen.queryByRole("button", { name: /Female/i })).not.toBeInTheDocument();
+        userEvent.click(screen.getByRole("button", { name: /Search player for auction/i }));
+        userEvent.click(await screen.findByRole("button", { name: /Female/i }));
         const femaleOptions = await screen.findAllByRole("option");
         expect(femaleOptions).toHaveLength(expectedFemales.length);
 

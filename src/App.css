@@ -247,7 +247,7 @@
   padding: 12px 14px;
   height: 100vh;
   overflow: hidden;
-  align-items: start;
+  align-items: stretch;
 }
 
 @media (max-width: 1024px) {
