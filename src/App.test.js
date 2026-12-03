@@ -56,10 +56,13 @@ describe("App integration", () => {
         // Should fall back to local data and prompt user to select a player (no auto-loaded first player)
         expect(await screen.findByText(new RegExp(firstTeam.Name, "i"))).toBeInTheDocument();
         expect(screen.getByText(/Select a Player to Auction/i)).toBeInTheDocument();
+        expect(screen.getByAltText(/SSPL Logo/i)).toBeInTheDocument();
+        expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
 
-        // Type first player's full name in the autocomplete search field below Next Player
-        const searchInput = screen.getByLabelText(/Search player for auction/i);
-        userEvent.type(searchInput, firstPlayer.Name);
+        // Click the search icon button at the end of the filters row to open the search modal
+        userEvent.click(screen.getByRole("button", { name: /Search player for auction/i }));
+        const modalSearchInput = await screen.findByLabelText(/Filter players by name/i);
+        userEvent.type(modalSearchInput, firstPlayer.Name);
 
         const option = await screen.findByRole("option", {
             name: new RegExp(firstPlayer.Name, "i"),
@@ -80,9 +83,10 @@ describe("App integration", () => {
         });
         expect(screen.getByText(/Select a Player to Auction/i)).toBeInTheDocument();
 
-        // Searching the sold player again shows them marked as Sold and non-selectable
-        const searchInputAfterSale = screen.getByLabelText(/Search player for auction/i);
-        userEvent.type(searchInputAfterSale, firstPlayer.Name);
+        // Searching the sold player again via the search icon shows them marked as Sold and non-selectable
+        userEvent.click(screen.getByRole("button", { name: /Search player for auction/i }));
+        const modalSearchAfterSale = await screen.findByLabelText(/Filter players by name/i);
+        userEvent.type(modalSearchAfterSale, firstPlayer.Name);
         const soldOption = await screen.findByRole("option", {
             name: new RegExp(`${firstPlayer.Name}.*Sold`, "i"),
         });

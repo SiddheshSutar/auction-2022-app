@@ -459,6 +459,11 @@ const PlayerCard = () => {
 		<div className="container left-c">
 			<div className="studio-header">
 				<div className="studio-brand">
+					<img
+						src={`${process.env.PUBLIC_URL}/SSPL_logo.jpeg`}
+						alt="SSPL Logo"
+						className="studio-logo"
+					/>
 					<span className="live-dot" />
 					<span>Premier Auction</span>
 				</div>

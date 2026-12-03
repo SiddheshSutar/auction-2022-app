@@ -277,7 +277,12 @@ const PlayerSearchAutocomplete = () => {
                 ? `Search player (${unsoldCount} unsold)`
                 : `Search ${activeFilterMeta.label} (${categoryUnsoldCount} unsold)...`;
 
-    const renderFilterBar = () => (
+    const openSearchModal = () => {
+        setIsOpen(true);
+        setTimeout(focusModalInput, 0);
+    };
+
+    const renderFilterBar = (includeSearchTrigger = false) => (
         <div className={styles.filterBar} role="group" aria-label="Player category filters">
             {FILTER_OPTIONS.map((option) => {
                 const isActive = effectiveFilterKey === option.key;
@@ -301,62 +306,38 @@ const PlayerSearchAutocomplete = () => {
                     </button>
                 );
             })}
+            {includeSearchTrigger && (
+                <button
+                    type="button"
+                    className={styles.searchTriggerBtn}
+                    aria-label="Search player for auction"
+                    title={placeholderText}
+                    onClick={openSearchModal}
+                >
+                    <svg
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.4"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                    >
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                    </svg>
+                </button>
+            )}
         </div>
     );
 
     return (
         <div className={styles.searchWrapper}>
-            {/* Left-panel quick filter chips & trigger bar */}
+            {/* Left-panel quick filter chips & search modal trigger icon */}
             <div aria-hidden={isOpen}>
-                {renderFilterBar()}
-
-                <div className={styles.inputRow}>
-                    <span className={styles.searchIcon} aria-hidden="true">
-                        <svg
-                            width="16"
-                            height="16"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2.2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        >
-                            <circle cx="11" cy="11" r="8" />
-                            <path d="m21 21-4.3-4.3" />
-                        </svg>
-                    </span>
-                    <input
-                        type="text"
-                        className={styles.searchInput}
-                        aria-label="Search player for auction"
-                        placeholder={placeholderText}
-                        value={query}
-                        onClick={() => {
-                            setIsOpen(true);
-                            setTimeout(focusModalInput, 0);
-                        }}
-                        onChange={(e) => {
-                            setQuery(e.target.value);
-                            setIsOpen(true);
-                        }}
-                        onKeyDown={handleKeyDown}
-                    />
-                    {(query || activeFilter !== "ALL") && (
-                        <button
-                            type="button"
-                            className={styles.clearBtn}
-                            aria-label="Clear search and filter"
-                            title="Clear search & filter"
-                            onClick={() => {
-                                setQuery("");
-                                setActiveFilter("ALL");
-                            }}
-                        >
-                            &times;
-                        </button>
-                    )}
-                </div>
+                {renderFilterBar(true)}
             </div>
 
             {/* Centered Player Search Modal */}
@@ -381,7 +362,7 @@ const PlayerSearchAutocomplete = () => {
                 </Modal.Header>
 
                 <Modal.Body className={styles.modalBody}>
-                    {renderFilterBar()}
+                    {renderFilterBar(false)}
 
                     <div className={styles.inputRow}>
                         <span className={styles.searchIcon} aria-hidden="true">

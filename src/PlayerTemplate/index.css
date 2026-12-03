@@ -31,6 +31,16 @@
   color: var(--text-primary);
 }
 
+.studio-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  object-fit: cover;
+  border: 1px solid var(--border-glow);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+  flex-shrink: 0;
+}
+
 .live-dot {
   width: 8px;
   height: 8px;

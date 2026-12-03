@@ -8,8 +8,33 @@
 .filterBar {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 6px;
     margin-bottom: 10px;
+}
+
+.searchTriggerBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    margin-left: auto;
+    border-radius: 999px;
+    border: 1px solid var(--trigger-btn-border);
+    background: var(--trigger-btn-bg);
+    color: var(--trigger-btn-color);
+    cursor: pointer;
+    transition: all 0.16s ease;
+    flex-shrink: 0;
+}
+
+.searchTriggerBtn:hover {
+    border-color: var(--accent-gold);
+    background: var(--trigger-btn-hover-bg);
+    color: var(--trigger-btn-hover-color);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(245, 180, 35, 0.25);
 }
 
 .filterChip {
