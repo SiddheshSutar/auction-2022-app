@@ -6,7 +6,7 @@ const players2 = [
         "Age": 39,
         "Captain": true,
         "Photo": "./Photo/Akhil.jpg",
-        "Video": "./Cards/Akhil Palkar.mp4"
+        "Video": "./Cards/Akhil Palkar.mp4a"
     },
     {
         "id": 1,
@@ -14,8 +14,8 @@ const players2 = [
         "Name": "Pratik Ramane",
         "Age": "46",
         "Captain": true,
-        "Photo": "./Photo/Santosh.jpg",
-        "Video": "./Cards/Pratik Ramane.mp4"
+        "Photo": "./Photo/Pratik.jpeg",
+        "Video": "./Cards/Pratik Ramane.mp4a"
     },
     {
         "id": 2,
@@ -23,8 +23,8 @@ const players2 = [
         "Name": "Aakash Mane",
         "Age": "46",
         "Captain": true,
-        "Photo": "./Photo/Aakash.jpg",
-        "Video": "./Cards/Aakash Mane.mp4"
+        "Photo": "./Photo/Akash.jpeg",
+        "Video": "./Cards/Aakash Mane.mp4a"
     },
     {
         "id": 3,
@@ -32,8 +32,8 @@ const players2 = [
         "Name": "Prasad Gosavi",
         "Age": 28,
         "Captain": true,
-        "Photo": "./Photo/Prasad.jpg",
-        "Video": "./Cards/Prasad Gosavi.mp4"
+        "Photo": "./Photo/Prasad.jpeg",
+        "Video": "./Cards/Prasad Gosavi.mp4a"
     },
     {
         "id": 4,
@@ -41,8 +41,8 @@ const players2 = [
         "Name": "Niraj Gupta",
         "Age": 28,
         "Captain": true,
-        "Photo": "./Photo/Niraj.jpg",
-        "Video": "./Cards/Niraj Gupta.mp4"
+        "Photo": "./Photo/Niraj.jpeg",
+        "Video": "./Cards/Niraj Gupta.mp4a"
     },
     {
         "id": 5,
@@ -50,8 +50,8 @@ const players2 = [
         "Name": "Sagar Kuveskar",
         "Age": 34,
         "Captain": true,
-        "Photo": "./Photo/Sagar.jpg",
-        "Video": "./Cards/Sagar Kuveskar.mp4"
+        "Photo": "./Photo/Sagar.jpeg",
+        "Video": "./Cards/Sagar Kuveskar.mp4a"
     },
     {
         "id": 6,
@@ -59,8 +59,8 @@ const players2 = [
         "Name": "Ajit Yadav",
         "Captain": true,
         "Age": "",
-        "Photo": "./Photo/AjitY.jpg",
-        "Video": "./Cards/Ajit Yadav.mp4"
+        "Photo": "./Photo/Ajit.jpeg",
+        "Video": "./Cards/Ajit Yadav.mp4a"
     },
 
     {
@@ -69,8 +69,8 @@ const players2 = [
         "Name": "Aniket Bagkar",
         "Age": 30,
         "GameChanger": true,
-        "Photo": "./Photo/Aniket.jpg",
-        "Video": "./Cards/Aniket Bagkar.mp4"
+        "Photo": "./Photo/Aniket.jpeg",
+        "Video": "./Cards/Aniket Bagkar.mp4a"
     },
     {
         "id": 8,
@@ -79,7 +79,7 @@ const players2 = [
         "Age": 29,
         "GameChanger": true,
         "Photo": "./Photo/Siddhesh.jpg",
-        "Video": "./Cards/Raj Sutar.mp4"
+        "Video": "./Cards/Raj Sutar.mp4a"
     },
     {
         "id": 9,
@@ -88,7 +88,7 @@ const players2 = [
         "Age": 25,
         "GameChanger": true,
         "Photo": "./Photo/Amit.jpeg",
-        "Video": "./Cards/Amit Mestry.mp4"
+        "Video": "./Cards/Amit Mestry.mp4a"
     },
     {
         "id": 10,
@@ -96,8 +96,8 @@ const players2 = [
         "Name": "Sanket Nandgaonkar",
         "Age": 27,
         "GameChanger": true,
-        "Photo": "./Photo/Sanket.jpg",
-        "Video": "./Cards/Sanket Nandgaonkar.mp4"
+        "Photo": "./Photo/Sanket.jpeg",
+        "Video": "./Cards/Sanket Nandgaonkar.mp4a"
     },
     {
         "id": 11,
@@ -105,8 +105,8 @@ const players2 = [
         "Name": "Nikhil Tandel",
         "Age": 27,
         "GameChanger": true,
-        "Photo": "./Photo/Nikhil.jpg",
-        "Video": "./Cards/Nikhil Tandel.mp4"
+        "Photo": "./Photo/Nikhil.jpeg",
+        "Video": "./Cards/Nikhil Tandel.mp4a"
     },
     {
         "id": 12,
@@ -114,8 +114,8 @@ const players2 = [
         "Name": "Omkar Gujrathi",
         "Age": 43,
         "GameChanger": true,
-        "Photo": "./Photo/OmkarG.jpg",
-        "Video": "./Cards/Omkar Gujrathi.mp4"
+        "Photo": "./Photo/OmkarG.jpeg",
+        "Video": "./Cards/Omkar Gujrathi.mp4a"
     },
     {
         "id": 13,
@@ -124,7 +124,7 @@ const players2 = [
         "Age": "",
         "GameChanger": true,
         "Photo": "./Photo/MaheshR.jpg",
-        "Video": "./Cards/Mahesh Rahate.mp4"
+        "Video": "./Cards/Mahesh Rahate.mp4a"
     },
 
 
@@ -133,40 +133,40 @@ const players2 = [
         "Timestamp": "2024/01/20 9:45:28 pm GMT+5:30",
         "Name": "Ankit Warang",
         "Age": 36,
-        "Photo": "./Photo/Ankit.jpg",
-        "Video": "./Cards/Ankit Warang.mp4"
+        "Photo": "./Photo/Ankit.jpeg",
+        "Video": "./Cards/Ankit Warang.mp4a"
     },
     {
         "id": 15,
         "Timestamp": "2024/01/21 9:36:09 pm GMT+5:30",
         "Name": "Prathamesh Kulkar",
         "Age": 32,
-        "Photo": "./Photo/Pintya.jpg",
-        "Video": "./Cards/Prathamesh Kulkar.mp4"
+        "Photo": "./Photo/Pintya.jpeg",
+        "Video": "./Cards/Prathamesh Kulkar.mp4a"
     },
     {
         "id": 16,
         "Timestamp": "2024/01/21 8:58:26 pm GMT+5:30",
         "Name": "Tanmay Sane",
         "Age": 27,
-        "Photo": "./Photo/Tanmay.jpg",
-        "Video": "./Cards/Tanmay Sane.mp4"
+        "Photo": "./Photo/Tanmay.jpeg",
+        "Video": "./Cards/Tanmay Sane.mp4a"
     },
     {
         "id": 17,
         "Timestamp": "2024/01/21 8:58:26 pm GMT+5:30",
         "Name": "Omkar Chavan",
         "Age": 27,
-        "Photo": "./Photo/Omkar.jpg",
-        "Video": "./Cards/Omkar Chavan.mp4"
+        "Photo": "./Photo/Omkar.jpeg",
+        "Video": "./Cards/Omkar Chavan.mp4a"
     },
     {
         "id": 18,
         "Timestamp": "2024/01/21 8:58:26 pm GMT+5:30",
         "Name": "Mandar Ghag",
         "Age": 27,
-        "Photo": "./Photo/Mandar.jpg",
-        "Video": "./Cards/Mandar Ghag.mp4"
+        "Photo": "./Photo/Mandar.jpeg",
+        "Video": "./Cards/Mandar Ghag.mp4a"
     },
     {
         "id": 19,
@@ -174,7 +174,7 @@ const players2 = [
         "Name": "Ashish More",
         "Age": 40,
         "Photo": "./Photo/AshishM.jpg",
-        "Video": "./Cards/Ashish More.mp4"
+        "Video": "./Cards/Ashish More.mp4a"
     },
     {
         "id": 20,
@@ -182,7 +182,7 @@ const players2 = [
         "Name": "Devarya Kalambate",
         "Age": "",
         "Photo": "./Photo/Devarya.jpg",
-        "Video": "./Cards/Devarya Kalambate.mp4"
+        "Video": "./Cards/Devarya Kalambate.mp4a"
     },
 
     {
@@ -191,7 +191,7 @@ const players2 = [
         "Name": "Chirag Gupta",
         "Age": 21,
         "Photo": "./Photo/Chirag.jpg",
-        "Video": "./Cards/Chirag Gupta.mp4"
+        "Video": "./Cards/Chirag Gupta.mp4a"
     },
     {
         "id": 22,
@@ -199,31 +199,31 @@ const players2 = [
         "Name": "Durvesh Sawant",
         "Age": 18,
         "Photo": "./Photo/Durvesh.jpg",
-        "Video": "./Cards/Durvesh Sawant.mp4"
+        "Video": "./Cards/Durvesh Sawant.mp4a"
     },
     {
         "id": 23,
         "Timestamp": "2024/01/21 8:56:34 pm GMT+5:30",
         "Name": "Rakesh Raorane",
         "Age": 18,
-        "Photo": "./Photo/Rakesh.jpg",
-        "Video": "./Cards/Rakesh Raorane.mp4"
+        "Photo": "./Photo/Rakesh.jpeg",
+        "Video": "./Cards/Rakesh Raorane.mp4a"
     },
     {
         "id": 24,
         "Timestamp": "2024/01/21 9:24:26 pm GMT+5:30",
         "Name": "Shreshth Yadav",
         "Age": "",
-        "Photo": "./Photo/Shreshth.jpg",
-        "Video": "./Cards/Shreshth Yadav.mp4"
+        "Photo": "./Photo/Shreshth.jpeg",
+        "Video": "./Cards/Shreshth Yadav.mp4a"
     },
     {
         "id": 25,
         "Timestamp": "2024/01/21 9:24:26 pm GMT+5:30",
         "Name": "Saish Rahate",
         "Age": "",
-        "Photo": "./Photo/Saish.jpg",
-        "Video": "./Cards/Saish Rahate.mp4"
+        "Photo": "./Photo/Saish.jpeg",
+        "Video": "./Cards/Saish Rahate.mp4a"
     },
     {
         "id": 26,
@@ -231,15 +231,15 @@ const players2 = [
         "Name": "Raj Gupta",
         "Age": 28,
         "Photo": "./Photo/RajG.jpg",
-        "Video": "./Cards/Raj Gupta.mp4"
+        "Video": "./Cards/Raj Gupta.mp4a"
     },
     {
         "id": 27,
         "Timestamp": "2024/01/21 9:10:55 pm GMT+5:30",
         "Name": "Jay Rane",
         "Age": 28,
-        "Photo": "./Photo/Jay.jpg",
-        "Video": "./Cards/Jay Rane.mp4"
+        "Photo": "./Photo/Jay.jpeg",
+        "Video": "./Cards/Jay Rane.mp4a"
     },
 
     {
@@ -247,40 +247,40 @@ const players2 = [
         "Timestamp": "2024/01/20 9:31:03 pm GMT+5:30",
         "Name": "Ashish Palkar",
         "Age": 40,
-        "Photo": "./Photo/AshishP.jpg",
-        "Video": "./Cards/Ashish Palkar.mp4"
+        "Photo": "./Photo/AshishP.jpeg",
+        "Video": "./Cards/Ashish Palkar.mp4a"
     },
     {
         "id": 29,
         "Timestamp": "2024/01/20 9:31:03 pm GMT+5:30",
         "Name": "Prashant Kambale(703)",
         "Age": 40,
-        "Photo": "./Photo/PrashantK.jpg",
-        "Video": "./Cards/Prashant Kambale(703).mp4"
+        "Photo": "./Photo/PrashantK.jpeg",
+        "Video": "./Cards/Prashant Kambale(703).mp4a"
     },
     {
         "id": 30,
         "Timestamp": "2024/01/23 9:32:23 pm GMT+5:30",
         "Name": "Shaurya Sutar",
         "Age": 19,
-        "Photo": "./Photo/Shaurya.jpg",
-        "Video": "./Cards/Shaurya Sutar.mp4"
+        "Photo": "./Photo/Shaurya.jpeg",
+        "Video": "./Cards/Shaurya Sutar.mp4a"
     },
     {
         "id": 31,
         "Timestamp": "2024/01/20 9:38:05 pm GMT+5:30",
         "Name": "Sameer Chalke",
         "Age": 29,
-        "Photo": "./Photo/Sameer.jpg",
-        "Video": "./Cards/Sameer Chalke.mp4"
+        "Photo": "./Photo/Sameer.jpeg",
+        "Video": "./Cards/Sameer Chalke.mp4a"
     },
     {
         "id": 32,
         "Timestamp": "2024/01/20 9:38:05 pm GMT+5:30",
         "Name": "Mandar Lad (104)",
         "Age": 29,
-        "Photo": "./Photo/Mandar.jpg",
-        "Video": "./Cards/Mandar Lad (104).mp4"
+        "Photo": "./Photo/Mandar.jpeg",
+        "Video": "./Cards/Mandar Lad (104).mp4a"
     },
     {
         "id": 33,
@@ -288,15 +288,15 @@ const players2 = [
         "Name": "Aaresh Tawade",
         "Age": 29,
         "Photo": "./Photo/Aaresh.jpg",
-        "Video": "./Cards/Aaresh Tawade.mp4"
+        "Video": "./Cards/Aaresh Tawade.mp4a"
     },
     {
         "id": 34,
         "Timestamp": "2024/01/21 8:09:10 pm GMT+5:30",
         "Name": "Dipesh Panchal",
         "Age": 18,
-        "Photo": "./Photo/Dipesh.jpg",
-        "Video": "./Cards/Dipesh Panchal.mp4"
+        "Photo": "./Photo/Dipesh.jpeg",
+        "Video": "./Cards/Dipesh Panchal.mp4a"
     },
 
 
@@ -306,8 +306,8 @@ const players2 = [
         "Name": "Apurva Sawant",
         "Gender": "F",
         "Age": "",
-        "Photo": "./Photo/Apurva.jpg",
-        "Video": "./Cards/Apurva Sawant.mp4"
+        "Photo": "./Photo/Apurva.jpeg",
+        "Video": "./Cards/Apurva Sawant.mp4a"
     },
     {
         "id": 36,
@@ -316,7 +316,7 @@ const players2 = [
         "Gender": "F",
         "Age": "",
         "Photo": "./Photo/Manali.jpeg",
-        "Video": "./Cards/Manali Mhapralkar.mp4"
+        "Video": "./Cards/Manali Mhapralkar.mp4a"
     },
     {
         "id": 37,
@@ -324,8 +324,8 @@ const players2 = [
         "Name": "Ashwini Kudalkar",
         "Gender": "F",
         "Age": "",
-        "Photo": "./Photo/Ashwini.jpeg",
-        "Video": "./Cards/Ashwini Kudalkar.mp4"
+        "Photo": "./Photo/Ashwini.jpg",
+        "Video": "./Cards/Ashwini Kudalkar.mp4a"
     },
     {
         "id": 38,
@@ -334,7 +334,7 @@ const players2 = [
         "Gender": "F",
         "Age": "",
         "Photo": "./Photo/Minal.jpeg",
-        "Video": "./Cards/Minal.mp4"
+        "Video": "./Cards/Minal.mp4a"
     },
     {
         "id": 39,
@@ -342,8 +342,8 @@ const players2 = [
         "Name": "Kimaya Palav",
         "Gender": "F",
         "Age": "",
-        "Photo": "./Photo/Kimaya.jpg",
-        "Video": "./Cards/Kimaya Palav.mp4"
+        "Photo": "./Photo/Kimaya.jpeg",
+        "Video": "./Cards/Kimaya Palav.mp4a"
     },
 
     {
@@ -353,7 +353,7 @@ const players2 = [
         "Gender": "F",
         "Age": "",
         "Photo": "./Photo/Himani.jpeg",
-        "Video": "./Cards/Himani.mp4"
+        "Video": "./Cards/Himani.mp4a"
     },
     {
         "id": 41,
@@ -362,7 +362,7 @@ const players2 = [
         "Gender": "F",
         "Age": "",
         "Photo": "./Photo/Pooja.jpeg",
-        "Video": "./Cards/Pooja.mp4"
+        "Video": "./Cards/Pooja.mp4a"
     },
 
     {
@@ -373,7 +373,7 @@ const players2 = [
         "Gender": "S",
         "Owner": true,
         "Photo": "./Photo/Pradeep.jpg",
-        "Video": "./Cards/Pradeep Gode.mp4"
+        "Video": "./Cards/Pradeep Gode.mp4a"
     },
     {
         "id": 43,
@@ -381,8 +381,8 @@ const players2 = [
         "Name": "Umesh Nhivekar",
         "Age": "",
         "Gender": "S",
-        "Photo": "./Photo/Umesh.jpg",
-        "Video": "./Cards/Umesh Nhivekar.mp4"
+        "Photo": "./Photo/Umesh.jpeg",
+        "Video": "./Cards/Umesh Nhivekar.mp4a"
     },
     {
         "id": 44,
@@ -390,8 +390,8 @@ const players2 = [
         "Name": "Niladhar Poojari",
         "Age": "",
         "Gender": "S",
-        "Photo": "./Photo/Niladhar.jpg",
-        "Video": "./Cards/Niladhar Poojari.mp4"
+        "Photo": "./Photo/Neeladhar.jpeg",
+        "Video": "./Cards/Niladhar Poojari.mp4a"
     },
     {
         "id": 45,
@@ -400,7 +400,7 @@ const players2 = [
         "Age": 55,
         "Gender": "S",
         "Photo": "./Photo/Milind.jpg",
-        "Video": "./Cards/Milind Sawant.mp4"
+        "Video": "./Cards/Milind Sawant.mp4a"
     },
     {
         "id": 46,
@@ -409,7 +409,7 @@ const players2 = [
         "Age": 42,
         "Gender": "S",
         "Photo": "./Photo/AjitP.jpg",
-        "Video": "./Cards/Ajit Palav.mp4"
+        "Video": "./Cards/Ajit Palav.mp4a"
     },
     {
         "id": 47,
@@ -417,8 +417,8 @@ const players2 = [
         "Name": "Satish Desai",
         "Age": 57,
         "Gender": "S",
-        "Photo": "./Photo/Satish.jpg",
-        "Video": "./Cards/Satish Desai.mp4"
+        "Photo": "./Photo/Satish.jpeg",
+        "Video": "./Cards/Satish Desai.mp4a"
     },
     {
         "id": 48,
@@ -427,7 +427,7 @@ const players2 = [
         "Age": 48,
         "Gender": "S",
         "Photo": "./Photo/Hrishi.jpg",
-        "Video": "./Cards/Hrishi.mp4"
+        "Video": "./Cards/Hrishi.mp4a"
     },
 ]
 export default players2
