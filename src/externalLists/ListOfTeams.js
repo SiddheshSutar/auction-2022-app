@@ -1,4 +1,4 @@
-import { CLR_1, CLR_2, CLR_3, CLR_4, CLR_5, CLR_6, CLR_7, CLR_8, MAX_AMOUNT } from "../constants"
+import { CLR_DSP_SKY, CLR_OLD_FOX, CLR_MUMBAI_MAFIA, CLR_POWER_HITTERS, CLR_SAI_PRASAD, CLR_SEVEN_WONDERS, CLR_SHIV_SHAMBHU, CLR_RED_WINGS, MAX_AMOUNT } from "../constants"
 
 const teams = [
     {
@@ -9,7 +9,7 @@ const teams = [
         "Players": [],
         "Amount_Used": 0,
         "Amount_Assigned": MAX_AMOUNT,
-        "Color": CLR_3
+        "Color": CLR_MUMBAI_MAFIA
     },
     {
         "id": "1",
@@ -19,7 +19,7 @@ const teams = [
         "Players": [],
         "Amount_Used": 0,
         "Amount_Assigned": MAX_AMOUNT,
-        "Color": CLR_7
+        "Color": CLR_SHIV_SHAMBHU
     },
     {
         "id": "2",
@@ -29,7 +29,7 @@ const teams = [
         "Players": [],
         "Amount_Used": 0,
         "Amount_Assigned": MAX_AMOUNT,
-        "Color": CLR_2
+        "Color": CLR_OLD_FOX
     },
     {
         "id": "3",
@@ -39,7 +39,7 @@ const teams = [
         "Players": [],
         "Amount_Used": 0,
         "Amount_Assigned": MAX_AMOUNT,
-        "Color": CLR_1
+        "Color": CLR_DSP_SKY
     },
     // {
     //     "id": "4",
@@ -49,7 +49,7 @@ const teams = [
     //     "Players": [],
     //     "Amount_Used": 0,
     //     "Amount_Assigned": MAX_AMOUNT,
-    //     "Color": CLR_4 
+    //     "Color": CLR_POWER_HITTERS 
     // },
     {
         "id": "4",
@@ -60,7 +60,7 @@ const teams = [
         "Players": [],
         "Amount_Used": 0,
         "Amount_Assigned": MAX_AMOUNT,
-        "Color": CLR_6
+        "Color": CLR_SEVEN_WONDERS
     },
     {
         "id": "5",
@@ -71,7 +71,7 @@ const teams = [
         "Players": [],
         "Amount_Used": 0,
         "Amount_Assigned": MAX_AMOUNT,
-        "Color": CLR_5
+        "Color": CLR_SAI_PRASAD
     },
     {
         "id": "6",
@@ -81,7 +81,7 @@ const teams = [
         "Players": [],
         "Amount_Used": 0,
         "Amount_Assigned": MAX_AMOUNT,
-        "Color": CLR_8
+        "Color": CLR_RED_WINGS
     }
 ]
 
